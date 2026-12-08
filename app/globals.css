@@ -348,7 +348,7 @@ html.nav-ready .nav {
   min-height: 100svh;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  padding: 6.5rem 0 clamp(1.5rem, 3vw, 2.5rem);
   background: var(--dark);
   color: #fff;
 }
@@ -462,7 +462,7 @@ html.nav-ready .nav {
 .phone-slide {
   display: block;
   flex: 0 0 auto;
-  width: clamp(220px, 24vw, 300px);
+  width: min(clamp(220px, 24vw, 300px), calc((100svh - 250px) * 9 / 19));
   opacity: 0.55;
   outline-offset: 8px;
   transform: scale(0.9);
@@ -1862,7 +1862,7 @@ html.nav-ready .nav {
 
   .hero-dark {
     min-height: 100svh;
-    padding-top: 2rem;
+    padding-top: 6.5rem;
   }
 
   .phone-track {
@@ -1871,7 +1871,7 @@ html.nav-ready .nav {
   }
 
   .phone-slide {
-    width: min(64vw, 250px);
+    width: min(64vw, 250px, calc((100svh - 240px) * 9 / 19));
   }
 
   .showcase-controls {
