@@ -43,10 +43,10 @@ export function BookingForm() {
 
   return (
     <form className="form-card" onSubmit={handleSubmit}>
-      <h3>Book a free 15-minute call</h3>
+      <h3>Prefer email? Send a project note</h3>
       <p className="form-sub">
-        Tell me a little about your business. No pitch deck, no pressure — just
-        a straight answer on what your site needs.
+        Send the details and I will reply with a time to talk. If you would
+        rather pick a time now, use the calendar button.
       </p>
 
       <div className="form-grid">
@@ -91,7 +91,7 @@ export function BookingForm() {
 
       <button className="btn btn-primary" type="submit">
         <Mail aria-hidden="true" />
-        Send &amp; book my call
+        Send message
         <ArrowRight aria-hidden="true" />
       </button>
       <p className="form-note">

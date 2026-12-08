@@ -59,6 +59,8 @@ const showcase = [
 const emailHref =
   'mailto:ethan@huynhdigitaldfw.com?subject=Free%2015-minute%20website%20call';
 
+const bookingHref = 'https://calendar.app.google/TNwu7TYF88mhythV8';
+
 const services = [
   {
     icon: Rocket,
@@ -320,7 +322,12 @@ export default function Home() {
             </div>
 
             <div className="nav-actions">
-              <a className="nav-quote" href="#book">
+              <a
+                className="nav-quote"
+                href={bookingHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Get a Quote
                 <ArrowUpRight aria-hidden="true" />
               </a>
@@ -415,7 +422,9 @@ export default function Home() {
                   </ul>
                   <a
                     className={`btn ${option.featured ? 'btn-primary' : 'btn-ghost'}`}
-                    href={option.featured ? '#book' : emailHref}
+                    href={option.featured ? bookingHref : emailHref}
+                    target={option.featured ? '_blank' : undefined}
+                    rel={option.featured ? 'noopener noreferrer' : undefined}
                   >
                     {option.featured ? 'Book a call' : 'Ask about this'}{' '}
                     <ArrowRight aria-hidden="true" />
@@ -540,7 +549,10 @@ export default function Home() {
 
             <p className="work-note">
               Want to see your business in this lineup?{' '}
-              <a href="#book">Book the free call</a> — I&rsquo;ll show you the
+              <a href={bookingHref} target="_blank" rel="noopener noreferrer">
+                Book the free call
+              </a>{' '}
+              — I&rsquo;ll show you the
               direction I would take before you commit to anything.
             </p>
           </div>
@@ -668,13 +680,18 @@ export default function Home() {
               </ul>
 
               <div className="book-direct">
-                <a className="btn btn-primary" href={emailHref}>
+                <a
+                  className="btn btn-primary"
+                  href={bookingHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <CalendarCheck aria-hidden="true" />
+                  Book a time on my calendar
+                </a>
+                <a className="btn btn-ghost" href={emailHref}>
                   <Mail aria-hidden="true" />
                   Email directly
-                </a>
-                <a className="btn btn-ghost" href="#pricing">
-                  See pricing
-                  <ArrowRight aria-hidden="true" />
                 </a>
               </div>
 
@@ -716,7 +733,9 @@ export default function Home() {
               </div>
               <div className="footer-col">
                 <span>Start here</span>
-                <a href="#book">Book a free call</a>
+                <a href={bookingHref} target="_blank" rel="noopener noreferrer">
+                  Book a free call
+                </a>
                 <a href={emailHref}>ethan@huynhdigitaldfw.com</a>
                 <a href="#top">Back to top ↑</a>
               </div>
@@ -731,7 +750,12 @@ export default function Home() {
       </footer>
 
       <div className="sticky-cta">
-        <a className="btn btn-coral" href="#book">
+        <a
+          className="btn btn-coral"
+          href={bookingHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <CalendarCheck aria-hidden="true" />
           Book a free call
         </a>
