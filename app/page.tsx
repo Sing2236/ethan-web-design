@@ -271,6 +271,10 @@ const faqs = [
     q: 'Do you offer payment plans?',
     a: 'Yes. Website projects can be split into scheduled payments. We will set something comfortable up on the free call.',
   },
+  {
+    q: 'Do you build backends, automations, or customer portals?',
+    a: 'Yes. I build no-code cloud infrastructure — databases, secure logins, automations, payments, and dashboards — and connect it to your website. It is designed to scale with your business, so you can add customers, staff, and tools without rebuilding later.',
+  },
 ];
 
 function WorkPreview({ item }: { item: (typeof work)[number] }) {
@@ -437,6 +441,81 @@ export default function Home() {
               Final website quotes vary with scope, functionality, and
               integrations. <strong>The first call is always free.</strong>
             </p>
+
+            <div className="infra">
+              <div className="infra-intro">
+                <p className="eyebrow">Scale infrastructure</p>
+                <h3 className="display">
+                  Scalable infrastructure, without the dev team.
+                </h3>
+                <p>
+                  The next level usually isn&rsquo;t another website — it&rsquo;s the
+                  system behind it. I design and build a cloud backend without code:
+                  databases, secure logins, automations, payments, and dashboards,
+                  connected to your site and the way your business already works.
+                </p>
+                <ul className="infra-points">
+                  <li>
+                    <Check aria-hidden="true" /> Take on more customers without more
+                    admin
+                  </li>
+                  <li>
+                    <Check aria-hidden="true" /> Keep your data in one place, not
+                    across five apps
+                  </li>
+                  <li>
+                    <Check aria-hidden="true" /> Add tools, people, and locations
+                    without a rebuild
+                  </li>
+                </ul>
+              </div>
+
+              <article className="infra-card">
+                <span className="infra-badge">For businesses ready to scale</span>
+                <p className="price-eyebrow">CLOUD BACKEND SETUP</p>
+                <div className="infra-amount">
+                  <strong>Custom</strong>
+                  <span>PROJECT-BASED</span>
+                </div>
+                <p className="infra-desc">
+                  A scalable, no-code cloud foundation built around your operations
+                  &mdash; then handed over documented and ready to grow with you.
+                </p>
+                <ul>
+                  <li>
+                    <Check aria-hidden="true" /> Cloud database + secure sign-in
+                  </li>
+                  <li>
+                    <Check aria-hidden="true" /> Automations between your tools
+                  </li>
+                  <li>
+                    <Check aria-hidden="true" /> Payments, bookings, and CRM
+                    connections
+                  </li>
+                  <li>
+                    <Check aria-hidden="true" /> Admin dashboards + reporting
+                  </li>
+                  <li>
+                    <Check aria-hidden="true" /> Spreadsheet and data migration
+                  </li>
+                  <li>
+                    <Check aria-hidden="true" /> Documentation and team handoff
+                  </li>
+                </ul>
+                <a
+                  className="btn btn-primary"
+                  href={bookingHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <CalendarCheck aria-hidden="true" />
+                  Scope my infrastructure
+                </a>
+                <p className="infra-note">
+                  Quoted after a free discovery call · built to scale from day one
+                </p>
+              </article>
+            </div>
 
             <div className="guarantee">
               <div>
