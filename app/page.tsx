@@ -1,4 +1,5 @@
 import {
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
@@ -186,7 +187,17 @@ const steps = [
   },
 ];
 
-const pricing = [
+type PricingOption = {
+  eyebrow: string;
+  price: string;
+  cadence: string;
+  description: string;
+  features: string[];
+  featured?: boolean;
+  learnMore?: boolean;
+};
+
+const pricing: PricingOption[] = [
   {
     eyebrow: 'WEBSITE LAUNCH',
     price: '$100+',
@@ -226,6 +237,20 @@ const pricing = [
       'Traffic check-in',
       'Monthly priorities',
     ],
+  },
+  {
+    eyebrow: 'SCALE INFRASTRUCTURE',
+    price: 'Custom',
+    cadence: 'PROJECT-BASED',
+    description:
+      'A scalable, no-code cloud backend for businesses that have outgrown spreadsheets, manual work, and disconnected tools.',
+    features: [
+      'Cloud database + secure auth',
+      'Automations + integrations',
+      'Admin dashboards',
+      'Built to scale',
+    ],
+    learnMore: true,
   },
   {
     eyebrow: 'CONTENT STARTER PACK',
@@ -425,13 +450,33 @@ export default function Home() {
                     ))}
                   </ul>
                   <a
-                    className={`btn ${option.featured ? 'btn-primary' : 'btn-ghost'}`}
-                    href={option.featured ? bookingHref : emailHref}
+                    className={`btn ${
+                      option.featured
+                        ? 'btn-primary'
+                        : option.learnMore
+                          ? 'btn-coral'
+                          : 'btn-ghost'
+                    }`}
+                    href={
+                      option.featured
+                        ? bookingHref
+                        : option.learnMore
+                          ? '#infrastructure'
+                          : emailHref
+                    }
                     target={option.featured ? '_blank' : undefined}
                     rel={option.featured ? 'noopener noreferrer' : undefined}
                   >
-                    {option.featured ? 'Book a call' : 'Ask about this'}{' '}
-                    <ArrowRight aria-hidden="true" />
+                    {option.featured
+                      ? 'Book a call'
+                      : option.learnMore
+                        ? 'Learn More'
+                        : 'Ask about this'}{' '}
+                    {option.learnMore ? (
+                      <ArrowDown aria-hidden="true" />
+                    ) : (
+                      <ArrowRight aria-hidden="true" />
+                    )}
                   </a>
                 </article>
               ))}
@@ -442,7 +487,7 @@ export default function Home() {
               integrations. <strong>The first call is always free.</strong>
             </p>
 
-            <div className="infra">
+            <div className="infra" id="infrastructure">
               <div className="infra-intro">
                 <p className="eyebrow">Scale infrastructure</p>
                 <h3 className="display">

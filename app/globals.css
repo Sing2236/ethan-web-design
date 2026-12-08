@@ -1147,7 +1147,7 @@ html.nav-ready .nav {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
   align-items: stretch;
 }
@@ -1203,8 +1203,9 @@ html.nav-ready .nav {
 
 .price-amount {
   display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
   margin: 1rem 0 0.9rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--line);
@@ -1212,7 +1213,7 @@ html.nav-ready .nav {
 
 .price-amount strong {
   font-family: var(--font-display), var(--font-geist-sans), sans-serif;
-  font-size: clamp(2.4rem, 3.5vw, 3.2rem);
+  font-size: clamp(2.2rem, 2.8vw, 2.8rem);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.9;
@@ -1292,9 +1293,13 @@ html.nav-ready .nav {
   border: 1.5px solid rgba(79, 107, 255, 0.45);
   border-radius: 28px;
   background:
-    radial-gradient(120% 120% at 100% 0%, rgba(255, 106, 69, 0.1), transparent 55%),
-    linear-gradient(135deg, rgba(79, 107, 255, 0.16), rgba(16, 19, 27, 0.92) 58%);
+    radial-gradient(120% 120% at 100% 0%, rgba(255, 106, 69, 0.07), transparent 55%),
+    linear-gradient(135deg, rgba(79, 107, 255, 0.18), rgba(10, 12, 18, 0.96) 58%);
   box-shadow: 0 30px 80px -50px rgba(79, 107, 255, 0.7);
+}
+
+.infra .eyebrow {
+  color: #b9c6ff;
 }
 
 .infra-intro h3 {
@@ -1310,8 +1315,8 @@ html.nav-ready .nav {
 .infra-intro > p {
   max-width: 32rem;
   margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: 0.92rem;
+  color: #cbd3e1;
+  font-size: 0.95rem;
   line-height: 1.65;
 }
 
@@ -1327,8 +1332,8 @@ html.nav-ready .nav {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  color: var(--ink-soft);
-  font-size: 0.85rem;
+  color: #e3e7f0;
+  font-size: 0.9rem;
   line-height: 1.45;
 }
 
@@ -1345,7 +1350,7 @@ html.nav-ready .nav {
   padding: clamp(1.4rem, 2.6vw, 2rem);
   border: 1.5px solid rgba(242, 234, 216, 0.16);
   border-radius: 22px;
-  background: rgba(8, 10, 16, 0.82);
+  background: rgba(6, 8, 12, 0.92);
   box-shadow: 8px 8px 0 rgba(79, 107, 255, 0.9);
 }
 
@@ -1391,8 +1396,8 @@ html.nav-ready .nav {
 
 .infra-desc {
   margin: 0 0 1rem;
-  color: var(--muted);
-  font-size: 0.84rem;
+  color: #c5cddd;
+  font-size: 0.88rem;
   line-height: 1.6;
 }
 
@@ -1409,8 +1414,8 @@ html.nav-ready .nav {
   display: flex;
   align-items: flex-start;
   gap: 0.45rem;
-  color: var(--ink-soft);
-  font-size: 0.8rem;
+  color: #e0e5ef;
+  font-size: 0.84rem;
   line-height: 1.4;
 }
 
@@ -1431,8 +1436,8 @@ html.nav-ready .nav {
 
 .infra-note {
   margin: 0.7rem 0 0;
-  color: var(--muted);
-  font-size: 0.7rem;
+  color: #aeb7c9;
+  font-size: 0.72rem;
   line-height: 1.45;
   text-align: center;
 }
