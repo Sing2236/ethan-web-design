@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
 
-const EMAIL = 'ethanhuynh365@gmail.com';
+const EMAIL = 'ethan@huynhdigitaldfw.com';
 
 export function BookingForm() {
   const [status, setStatus] = useState('');

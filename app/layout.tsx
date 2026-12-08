@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'https://ethan-web-studio.patriotmobile.chatgpt.site';
+const siteUrl = 'https://huynhdigitaldfw.com';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -49,7 +47,7 @@ export const metadata: Metadata = {
     images: ['/og.png'],
   },
   icons: {
-    icon: '/hdd-logo.png',
+    icon: '/hdd-mark.svg',
   },
 };
 

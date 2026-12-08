@@ -247,7 +247,7 @@ export default function EmberKitchenPage() {
             </div>
             <a
               className="ek-btn"
-              href="mailto:ethanhuynh365@gmail.com?subject=Ember%20Kitchen%20website%20inquiry"
+              href="mailto:ethan@huynhdigitaldfw.com?subject=Ember%20Kitchen%20website%20inquiry"
               style={{ alignSelf: 'flex-start' }}
             >
               Reserve a table <ArrowUpRight size={16} />

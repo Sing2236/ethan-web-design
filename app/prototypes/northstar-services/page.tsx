@@ -187,7 +187,7 @@ export default function NorthstarServicesPage() {
             </div>
             <a
               className="ns-btn"
-              href="mailto:ethanhuynh365@gmail.com?subject=Northstar%20Services%20website%20inquiry"
+              href="mailto:ethan@huynhdigitaldfw.com?subject=Northstar%20Services%20website%20inquiry"
             >
               Send request
             </a>

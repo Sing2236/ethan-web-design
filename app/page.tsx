@@ -6,6 +6,7 @@ import {
   Check,
   ChevronDown,
   ExternalLink,
+  House,
   Mail,
   MapPin,
   MessageCircle,
@@ -14,16 +15,49 @@ import {
   PenLine,
   Rocket,
   ShieldCheck,
-  Sparkles,
-  Star,
   Wrench,
 } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { BookingForm } from '@/components/booking-form';
+import { HddMark } from '@/components/hdd-logo';
+import { NavReveal } from '@/components/nav-reveal';
+import { PhoneCarousel } from '@/components/phone-carousel';
+
+const showcase = [
+  {
+    name: 'Ember Kitchen',
+    tag: 'Restaurant concept',
+    href: '/prototypes/ember-kitchen',
+    image: '/work/ember.jpg',
+  },
+  {
+    name: 'Northstar Services',
+    tag: 'Home services concept',
+    href: '/prototypes/northstar-services',
+    image: '/work/northstar.jpg',
+  },
+  {
+    name: "Kim's Nail & Spa",
+    tag: 'Live client site',
+    href: 'https://kimsnailspapalestinecom.com',
+    external: true,
+    image: '/work/kims.jpg',
+  },
+  {
+    name: 'Juniper Studio',
+    tag: 'Wellness concept',
+    href: '/prototypes/juniper-studio',
+    image: '/work/juniper.jpg',
+  },
+  {
+    name: 'Your business',
+    tag: 'Next spot open',
+    href: '#book',
+  },
+];
 
 const emailHref =
-  'mailto:ethanhuynh365@gmail.com?subject=Free%2015-minute%20website%20call';
+  'mailto:ethan@huynhdigitaldfw.com?subject=Free%2015-minute%20website%20call';
 
 const services = [
   {
@@ -262,27 +296,33 @@ function WorkPreview({ item }: { item: (typeof work)[number] }) {
 export default function Home() {
   return (
     <>
+      <NavReveal />
       <header className="site-header">
         <div className="shell">
           <nav className="nav" aria-label="Main navigation">
             <a className="brand" href="#top" aria-label="HDD — Huynh Digital DFW home">
-              <Image src="/hdd-logo.png" alt="" width={1050} height={475} priority />
+              <HddMark className="brand-logo" id="nav" />
+              <span className="brand-name">
+                <b>Huynh</b>
+                <span>Digital DFW</span>
+              </span>
             </a>
 
+            <span className="nav-divider" aria-hidden="true" />
+
             <div className="nav-links">
-              <a href="#work">Work</a>
+              <a className="is-active" href="#top" aria-current="page">
+                <House aria-hidden="true" />
+                Home
+              </a>
               <a href="#services">Services</a>
-              <a href="#pricing">Pricing</a>
-              <a href="#faq">FAQ</a>
+              <a href="#work">Work</a>
             </div>
 
             <div className="nav-actions">
-              <span className="nav-status">
-                <span className="dot" /> 2 spots open this month
-              </span>
-              <a className="btn btn-coral" href="#book">
-                <CalendarCheck aria-hidden="true" />
-                Book a call<span className="long">&nbsp;— it&rsquo;s free</span>
+              <a className="nav-quote" href="#book">
+                Get a Quote
+                <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
           </nav>
@@ -290,103 +330,19 @@ export default function Home() {
       </header>
 
       <main id="top">
-        <section className="hero">
-          <div className="shell hero-inner">
-            <div className="hero-copy">
-              <span className="chip">
-                <Sparkles aria-hidden="true" />
-                Hey, I&rsquo;m Ethan — your DFW website guy
-              </span>
-
-              <h1 className="display">
-                Websites that make <span className="hl">your phone ring.</span>
-              </h1>
-
-              <p className="hero-sub">
-                Custom websites for Dallas–Fort Worth small businesses — designed
-                to make you look established and make it <strong>one tap</strong> to
-                call, book, or buy. Flat-rate quotes, live in about two weeks, with
-                one month of support included.
-              </p>
-
-              <div className="hero-actions">
-                <a className="btn btn-primary" href="#book">
-                  <CalendarCheck aria-hidden="true" />
-                  Book a free 15-min call
-                </a>
-                <a className="btn btn-ghost" href="#work">
-                  See real work
-                  <ArrowRight aria-hidden="true" />
-                </a>
-              </div>
-
-              <ul className="hero-trust">
-                <li>
-                  <Check aria-hidden="true" /> Flat-rate quotes
-                </li>
-                <li>
-                  <Check aria-hidden="true" /> Live in ~2 weeks
-                </li>
-                <li>
-                  <Check aria-hidden="true" /> 1 month free support
-                </li>
-              </ul>
-            </div>
-
-            <div className="hero-visual" aria-hidden="true">
-              <div className="float-card float-inquiry">
-                <span className="float-ic">
-                  <CalendarCheck />
-                </span>
-                <div>
-                  <b>New booking</b>
-                  <small>Saturday · 7:00 PM</small>
-                </div>
-              </div>
-
-              <div className="mock-browser">
-                <div className="mock-chrome">
-                  <i />
-                  <i />
-                  <i />
-                  <span className="mock-url">rosasbakehouse.com</span>
-                </div>
-                <div className="mock-view">
-                  <div className="mock-nav">
-                    <b>ROSA&rsquo;S BAKEHOUSE</b>
-                    <span>MENU · STORY · ORDER</span>
-                  </div>
-                  <div className="mock-stage">
-                    <small>FRESHLY BAKED / OAK CLIFF</small>
-                    <strong>
-                      Hot bread.
-                      <br />
-                      Happy people.
-                    </strong>
-                    <span className="mock-btn">ORDER AHEAD</span>
-                  </div>
-                  <div className="mock-strip">
-                    <span>MON–SAT · 7–2</span>
-                    <span>OAK CLIFF, TX</span>
-                    <span>ORDER ONLINE</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="float-card float-live">
-                <span className="live-dot" />
-                <div>
-                  <b>Site is live</b>
-                  <small>Launched in 12 days</small>
-                </div>
-              </div>
-
-              <div className="float-sticker">
-                <Star />
-                Custom, not a template
-              </div>
-            </div>
+        <h1 className="sr-only">
+          Huynh Digital DFW — custom websites for Dallas–Fort Worth small
+          businesses
+        </h1>
+        <section className="hero-dark">
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="hero-smoke" aria-hidden="true">
+            <i />
+            <i />
+            <i />
           </div>
+
+          <PhoneCarousel items={showcase} />
         </section>
 
         <div className="marquee-band" aria-hidden="true">
@@ -421,6 +377,83 @@ export default function Home() {
             <b>+</b>
           </div>
         </div>
+
+        <section className="section pricing-section" id="pricing">
+          <div className="shell">
+            <div className="section-head">
+              <div>
+                <p className="eyebrow">Pricing</p>
+                <h2 className="display">Clear starting points. No agency runaround.</h2>
+              </div>
+              <p className="lede">
+                Your quote reflects the pages, features, and support your business
+                actually needs — with scheduled payment options available.
+              </p>
+            </div>
+
+            <div className="pricing-grid">
+              {pricing.map((option) => (
+                <article
+                  className={`price-card${option.featured ? ' featured' : ''}`}
+                  key={option.eyebrow}
+                >
+                  {option.featured ? (
+                    <span className="badge-popular">Most popular</span>
+                  ) : null}
+                  <p className="price-eyebrow">{option.eyebrow}</p>
+                  <div className="price-amount">
+                    <strong>{option.price}</strong>
+                    <span>{option.cadence}</span>
+                  </div>
+                  <p className="price-desc">{option.description}</p>
+                  <ul>
+                    {option.features.map((feature) => (
+                      <li key={feature}>
+                        <Check aria-hidden="true" /> {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    className={`btn ${option.featured ? 'btn-primary' : 'btn-ghost'}`}
+                    href={option.featured ? '#book' : emailHref}
+                  >
+                    {option.featured ? 'Book a call' : 'Ask about this'}{' '}
+                    <ArrowRight aria-hidden="true" />
+                  </a>
+                </article>
+              ))}
+            </div>
+
+            <p className="pricing-note">
+              Final website quotes vary with scope, functionality, and
+              integrations. <strong>The first call is always free.</strong>
+            </p>
+
+            <div className="guarantee">
+              <div>
+                <ShieldCheck aria-hidden="true" />
+                <div>
+                  <b>Flat quote, no surprises</b>
+                  <small>You approve the scope and the price before I start.</small>
+                </div>
+              </div>
+              <div>
+                <BadgeCheck aria-hidden="true" />
+                <div>
+                  <b>You own everything</b>
+                  <small>Domain, hosting, and content stay in your name.</small>
+                </div>
+              </div>
+              <div>
+                <MessageCircle aria-hidden="true" />
+                <div>
+                  <b>A real human answers</b>
+                  <small>Email me directly — no ticket queue, no account manager.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section className="section" id="services">
           <div className="shell">
@@ -568,82 +601,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section pricing-section" id="pricing">
-          <div className="shell">
-            <div className="section-head">
-              <div>
-                <p className="eyebrow">Pricing</p>
-                <h2 className="display">Clear starting points. No agency runaround.</h2>
-              </div>
-              <p className="lede">
-                Your quote reflects the pages, features, and support your business
-                actually needs — with scheduled payment options available.
-              </p>
-            </div>
-
-            <div className="pricing-grid">
-              {pricing.map((option) => (
-                <article
-                  className={`price-card${option.featured ? ' featured' : ''}`}
-                  key={option.eyebrow}
-                >
-                  {option.featured ? (
-                    <span className="badge-popular">Most popular</span>
-                  ) : null}
-                  <p className="price-eyebrow">{option.eyebrow}</p>
-                  <div className="price-amount">
-                    <strong>{option.price}</strong>
-                    <span>{option.cadence}</span>
-                  </div>
-                  <p className="price-desc">{option.description}</p>
-                  <ul>
-                    {option.features.map((feature) => (
-                      <li key={feature}>
-                        <Check aria-hidden="true" /> {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    className={`btn ${option.featured ? 'btn-primary' : 'btn-ghost'}`}
-                    href={emailHref}
-                  >
-                    Ask about this <ArrowRight aria-hidden="true" />
-                  </a>
-                </article>
-              ))}
-            </div>
-
-            <p className="pricing-note">
-              Final website quotes vary with scope, functionality, and
-              integrations. <strong>The first call is always free.</strong>
-            </p>
-
-            <div className="guarantee">
-              <div>
-                <ShieldCheck aria-hidden="true" />
-                <div>
-                  <b>Flat quote, no surprises</b>
-                  <small>You approve the scope and the price before I start.</small>
-                </div>
-              </div>
-              <div>
-                <BadgeCheck aria-hidden="true" />
-                <div>
-                  <b>You own everything</b>
-                  <small>Domain, hosting, and content stay in your name.</small>
-                </div>
-              </div>
-              <div>
-                <MessageCircle aria-hidden="true" />
-                <div>
-                  <b>A real human answers</b>
-                  <small>Email me directly — no ticket queue, no account manager.</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="section faq-section" id="faq">
           <div className="shell faq-grid">
             <div className="faq-intro">
@@ -736,7 +693,13 @@ export default function Home() {
         <div className="shell">
           <div className="footer-top">
             <div className="footer-brand">
-              <b>Huynh Digital DFW</b>
+              <div className="footer-lockup">
+                <HddMark className="footer-logo" id="footer" />
+                <span className="footer-name">
+                  <b>Huynh</b>
+                  <span>Digital DFW</span>
+                </span>
+              </div>
               <p>
                 Custom websites for small businesses that want more calls, more
                 bookings, and a site they are proud to share.
@@ -754,7 +717,7 @@ export default function Home() {
               <div className="footer-col">
                 <span>Start here</span>
                 <a href="#book">Book a free call</a>
-                <a href={emailHref}>ethanhuynh365@gmail.com</a>
+                <a href={emailHref}>ethan@huynhdigitaldfw.com</a>
                 <a href="#top">Back to top ↑</a>
               </div>
             </div>

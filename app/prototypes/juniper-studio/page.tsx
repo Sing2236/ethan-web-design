@@ -228,7 +228,7 @@ export default function JuniperStudioPage() {
               </p>
               <a
                 className="jn-btn"
-                href="mailto:ethanhuynh365@gmail.com?subject=Juniper%20Studio%20website%20inquiry"
+                href="mailto:ethan@huynhdigitaldfw.com?subject=Juniper%20Studio%20website%20inquiry"
               >
                 Request your first session <ArrowRight size={15} />
               </a>
