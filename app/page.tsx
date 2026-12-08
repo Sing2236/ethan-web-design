@@ -170,7 +170,7 @@ const pricing = [
     price: '$25',
     cadence: '/ MONTH',
     description:
-      'Ongoing help after the included six-month support window, for businesses that want their site looked after.',
+      'Ongoing help after your free first month, for businesses that want their site looked after.',
     features: [
       'Small content changes',
       'Routine site checks',
@@ -224,7 +224,7 @@ const faqs = [
     a: 'I am based in DFW, but most of the work happens online. I work with small businesses anywhere in the U.S. — being local just makes meetings easy.',
   },
   {
-    q: 'What happens after the six months of support?',
+    q: 'What happens after the free month of support?',
     a: 'Nothing breaks and nothing auto-charges. You can keep managing the site yourself, or continue with the $25/month care plan if you want a hand.',
   },
   {
@@ -306,7 +306,7 @@ export default function Home() {
                 Custom websites for Dallas–Fort Worth small businesses — designed
                 to make you look established and make it <strong>one tap</strong> to
                 call, book, or buy. Flat-rate quotes, live in about two weeks, with
-                six months of support included.
+                one month of support included.
               </p>
 
               <div className="hero-actions">
@@ -328,7 +328,7 @@ export default function Home() {
                   <Check aria-hidden="true" /> Live in ~2 weeks
                 </li>
                 <li>
-                  <Check aria-hidden="true" /> 6 months support
+                  <Check aria-hidden="true" /> 1 month free support
                 </li>
               </ul>
             </div>
@@ -399,7 +399,7 @@ export default function Home() {
             <b>+</b>
             <span>NO-CODE EDITING</span>
             <b>+</b>
-            <span>SIX MONTHS SUPPORT</span>
+            <span>ONE MONTH FREE SUPPORT</span>
             <b>+</b>
             <span>FLAT-RATE QUOTES</span>
             <b>+</b>
@@ -413,7 +413,7 @@ export default function Home() {
             <b>+</b>
             <span>NO-CODE EDITING</span>
             <b>+</b>
-            <span>SIX MONTHS SUPPORT</span>
+            <span>ONE MONTH FREE SUPPORT</span>
             <b>+</b>
             <span>FLAT-RATE QUOTES</span>
             <b>+</b>
@@ -541,14 +541,14 @@ export default function Home() {
         <section className="support-band">
           <div className="shell support-inner">
             <div className="support-number display">
-              6<small>MONTHS INCLUDED</small>
+              1<small>MONTH FREE</small>
             </div>
             <div className="support-copy">
               <h2 className="display">Support is part of the build.</h2>
               <p>
-                Launch day is not the finish line. For six months after your site
-                goes live, I am still here for the small stuff — because a website
-                should get easier to own, not harder.
+                Launch day is not the finish line. For your first month after the
+                site goes live, I am still here for the small stuff — because a
+                website should get easier to own, not harder.
               </p>
             </div>
             <ul className="support-list">

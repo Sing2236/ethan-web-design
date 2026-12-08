@@ -26,11 +26,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'HDD | Websites for DFW Small Businesses',
   description:
-    'Custom websites for Dallas–Fort Worth small businesses — built to turn visitors into calls and bookings. Flat-rate quotes, live in about two weeks, six months of support included.',
+    'Custom websites for Dallas–Fort Worth small businesses — built to turn visitors into calls and bookings. Flat-rate quotes, live in about two weeks, one month of support included.',
   openGraph: {
     title: 'HDD | Websites for DFW Small Businesses',
     description:
-      'Websites that make your phone ring. Custom design, flat-rate quotes, and six months of support included.',
+      'Websites that make your phone ring. Custom design, flat-rate quotes, and one month of support included.',
     type: 'website',
     images: [
       {
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'HDD | Websites for DFW Small Businesses',
     description:
-      'Websites that make your phone ring. Custom design, flat-rate quotes, and six months of support included.',
+      'Websites that make your phone ring. Custom design, flat-rate quotes, and one month of support included.',
     images: ['/og.png'],
   },
   icons: {
