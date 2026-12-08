@@ -670,7 +670,7 @@ export default function Home() {
               <div className="book-direct">
                 <a className="btn btn-primary" href={emailHref}>
                   <Mail aria-hidden="true" />
-                  Email Ethan directly
+                  Email directly
                 </a>
                 <a className="btn btn-ghost" href="#pricing">
                   See pricing

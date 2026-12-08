@@ -8,7 +8,6 @@ import {
 } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import './northstar-services.css';
 
 export const metadata: Metadata = {
@@ -95,9 +94,6 @@ export default function NorthstarServicesPage() {
 
       <header className="ns-header">
         <div className="ns-shell" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-          <Link href="/#prototypes" className="ns-back">
-            ← BACK TO HDD
-          </Link>
           <div className="ns-logo">
             <span className="ns-logo-mark">N</span>
             Northstar Services

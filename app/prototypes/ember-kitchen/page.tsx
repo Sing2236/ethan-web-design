@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import './ember-kitchen.css';
 
 export const metadata: Metadata = {
@@ -68,9 +67,6 @@ export default function EmberKitchenPage() {
   return (
     <div className="ek">
       <header className="ek-header">
-        <Link href="/#prototypes" className="ek-back">
-          ← BACK TO HDD
-        </Link>
         <div className="ek-wordmark">
           Ember <span>KITCHEN</span>
         </div>

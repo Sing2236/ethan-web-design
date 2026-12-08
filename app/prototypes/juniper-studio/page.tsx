@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import './juniper-studio.css';
 
 export const metadata: Metadata = {
@@ -69,9 +68,6 @@ export default function JuniperStudioPage() {
     <div className="jn">
       <header className="jn-header jn-shell">
         <div className="jn-header-row">
-          <Link href="/#prototypes" className="jn-back">
-            ← BACK TO HDD
-          </Link>
           <div className="jn-wordmark">Juniper — Studio</div>
           <nav className="jn-nav">
             <a href="#care">Care</a>

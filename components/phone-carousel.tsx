@@ -219,8 +219,6 @@ export function PhoneCarousel({ items }: { items: ShowcaseItem[] }) {
       startX: event.clientX,
       startLeft: track.scrollLeft,
     };
-    setDragging(true);
-    track.setPointerCapture(event.pointerId);
   }
 
   function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
@@ -228,20 +226,28 @@ export function PhoneCarousel({ items }: { items: ShowcaseItem[] }) {
     const track = trackRef.current;
     if (!track) return;
     const delta = event.clientX - drag.current.startX;
-    if (Math.abs(delta) > 4) drag.current.moved = true;
+    if (!drag.current.moved) {
+      if (Math.abs(delta) < 6) return;
+      drag.current.moved = true;
+      setDragging(true);
+      track.setPointerCapture(event.pointerId);
+    }
     track.scrollLeft = drag.current.startLeft - delta;
   }
 
   function endDrag(event: React.PointerEvent<HTMLDivElement>) {
     if (!drag.current.active) return;
+    const moved = drag.current.moved;
     drag.current.active = false;
-    drag.current.suppressClickUntil = Date.now() + 180;
     setDragging(false);
     const track = trackRef.current;
     if (track?.hasPointerCapture(event.pointerId)) {
       track.releasePointerCapture(event.pointerId);
     }
-    window.requestAnimationFrame(() => settle());
+    if (moved) {
+      drag.current.suppressClickUntil = Date.now() + 180;
+      window.requestAnimationFrame(() => settle());
+    }
   }
 
   function handleClickCapture(event: React.MouseEvent<HTMLDivElement>) {
