@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -16,15 +16,21 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+const bricolage = Bricolage_Grotesque({
+  variable: '--font-display',
+  subsets: ['latin'],
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'HDD | Huynh Digital DFW',
+  title: 'HDD | Websites for DFW Small Businesses',
   description:
-    'Modern, easy-to-edit websites for small businesses in Dallas–Fort Worth, built by Huynh Digital DFW with six months of post-launch support included.',
+    'Custom websites for Dallas–Fort Worth small businesses — built to turn visitors into calls and bookings. Flat-rate quotes, live in about two weeks, six months of support included.',
   openGraph: {
-    title: 'HDD | Huynh Digital DFW',
+    title: 'HDD | Websites for DFW Small Businesses',
     description:
-      'Modern, easy-to-edit websites with six months of post-launch support included.',
+      'Websites that make your phone ring. Custom design, flat-rate quotes, and six months of support included.',
     type: 'website',
     images: [
       {
@@ -37,9 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HDD | Huynh Digital DFW',
+    title: 'HDD | Websites for DFW Small Businesses',
     description:
-      'Modern, easy-to-edit websites with six months of post-launch support included.',
+      'Websites that make your phone ring. Custom design, flat-rate quotes, and six months of support included.',
     images: ['/og.png'],
   },
   icons: {
@@ -55,7 +61,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} antialiased`}
       >
         {children}
       </body>
