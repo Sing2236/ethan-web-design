@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   CalendarCheck,
   Check,
+  Cloud,
   CreditCard,
   Database,
   FileText,
@@ -95,6 +96,16 @@ const addOns: AddOn[] = [
       'I source and place licensed images that fit your business, so the site never launches with blurry phone shots or empty gray boxes.',
     points: ['Licensed images', 'Cropped + optimized', 'Matched to your brand'],
     icon: Image,
+  },
+  {
+    title: 'Cloud & domain setup',
+    price: '+$125',
+    copy: 'Domain, Microsoft 365 email, DNS, and mailboxes — set up and tested.',
+    detail:
+      'I connect your domain to Microsoft 365, configure MX, SPF, DKIM, and DMARC, create your mailboxes, and test sending and receiving on desktop and mobile. Microsoft 365 licenses are billed separately by Microsoft.',
+    points: ['Domain + DNS configuration', 'Microsoft 365 mailboxes', 'Send/receive testing'],
+    note: 'Flat $125 for up to 3 mailboxes. Migration from an old provider is quoted separately.',
+    icon: Cloud,
   },
   {
     title: 'Rush delivery',
