@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { HddMark } from '@/components/hdd-logo';
+import { StudioBusinessTabs } from '@/components/studio-business-tabs';
 import { requireStudioUser } from '@/lib/studio-auth';
 import { listStudioEntries } from '@/lib/studio-db';
 import {
@@ -57,7 +58,10 @@ export default async function StudioDashboardPage() {
   const entries = await listStudioEntries();
 
   const work = entries.filter((entry) => entry.kind === 'work');
-  const business = entries.filter((entry) => entry.kind === 'business');
+  const business = entries.filter(
+    (entry) => entry.kind === 'business' && entry.title !== 'State filing',
+  );
+  const application = business.find((entry) => entry.title === 'Application');
   const tasks = entries.filter((entry) => entry.kind === 'task');
 
   const shipped = work.filter((entry) => entry.status === 'done').length;
@@ -131,19 +135,23 @@ export default async function StudioDashboardPage() {
         <section className="studio-section" id="business">
           <div className="studio-section-head">
             <h2>Business journey</h2>
-            <span>Nanomarket setup</span>
+            <span>Business setup</span>
           </div>
-          <div className="studio-business-grid">
-            {business.map((entry) => (
-              <article className="studio-business-card" key={entry.id}>
-                <h3>{entry.title}</h3>
-                {entry.detail ? <p>{entry.detail}</p> : null}
-                <span className={`studio-pill ${entry.status}`}>
-                  {statusLabel[entry.status]}
+
+          {application ? (
+            <div className="studio-current">
+              <span className="studio-current-label">Current step</span>
+              <div className="studio-tab-head">
+                <h3>{application.title}</h3>
+                <span className={`studio-pill ${application.status}`}>
+                  {statusLabel[application.status]}
                 </span>
-              </article>
-            ))}
-          </div>
+              </div>
+              {application.detail ? <p>{application.detail}</p> : null}
+            </div>
+          ) : null}
+
+          <StudioBusinessTabs entries={business} />
         </section>
 
         <section className="studio-section" id="work">

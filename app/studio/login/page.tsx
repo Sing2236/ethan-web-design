@@ -30,15 +30,14 @@ export default async function StudioLoginPage({
 
         {error ? <p className="studio-alert">{error}</p> : null}
 
-        <form className="studio-form" action={loginStudioAction}>
+        <form className="studio-form" action={loginStudioAction} autoComplete="off">
           <div className="studio-field">
             <label htmlFor="email">Email</label>
             <input
               id="email"
               name="email"
               type="email"
-              autoComplete="email"
-              placeholder="ethan@huynhdigitaldfw.com"
+              autoComplete="off"
               required
             />
           </div>
@@ -48,7 +47,7 @@ export default async function StudioLoginPage({
               id="password"
               name="password"
               type="password"
-              autoComplete="current-password"
+              autoComplete="new-password"
               required
             />
           </div>

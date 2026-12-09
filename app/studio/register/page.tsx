@@ -40,16 +40,15 @@ export default async function StudioRegisterPage({
             <Link href="/studio/login">Go to sign in</Link>
           </p>
         ) : (
-          <form className="studio-form" action={registerStudioAction}>
+          <form className="studio-form" action={registerStudioAction} autoComplete="off">
             <div className="studio-field">
               <label htmlFor="email">Owner email</label>
               <input
                 id="email"
                 name="email"
                 type="email"
-                autoComplete="email"
-                defaultValue={OWNER_EMAIL}
-                readOnly
+                autoComplete="off"
+                required
               />
             </div>
             <div className="studio-field">
@@ -60,7 +59,6 @@ export default async function StudioRegisterPage({
                 type="password"
                 autoComplete="new-password"
                 minLength={10}
-                placeholder="At least 10 characters"
                 required
               />
             </div>

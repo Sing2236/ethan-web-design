@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { formatPostDate, type BlogPost } from '@/lib/blog';
 
@@ -43,11 +44,14 @@ export function BlogPostView({
 
         {hero ? (
           <>
-            <img
+            <Image
               className="blog-hero-image"
               src={hero.src}
               alt={hero.alt}
-              loading="eager"
+              width={1600}
+              height={900}
+              priority
+              sizes="(max-width: 800px) 100vw, 780px"
             />
             {hero.credit ? (
               <span className="blog-credit">Image: {hero.credit}</span>
@@ -65,10 +69,12 @@ export function BlogPostView({
 
               {inline[index] ? (
                 <figure className="blog-inline-image">
-                  <img
+                  <Image
                     src={inline[index].src}
                     alt={inline[index].alt}
-                    loading="lazy"
+                    width={1200}
+                    height={675}
+                    sizes="(max-width: 800px) 100vw, 780px"
                   />
                   {inline[index].credit ? (
                     <figcaption className="blog-credit">

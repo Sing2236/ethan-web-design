@@ -103,7 +103,7 @@ const seedEntries: Array<
   [
     'business',
     'State filing',
-    'Nanomarket prepares and tracks your filing.',
+    'State filing is tracked separately and stays in the background.',
     'todo',
   ],
   [

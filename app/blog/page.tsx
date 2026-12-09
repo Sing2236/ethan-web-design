@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { formatPostDate, getPublishedPosts } from '@/lib/blog';
 
@@ -38,11 +39,13 @@ export default function BlogIndexPage() {
                 key={post.slug}
               >
                 {post.images[0] ? (
-                  <img
+                  <Image
                     className="blog-card-image"
                     src={post.images[0].src}
                     alt={post.images[0].alt}
-                    loading="lazy"
+                    width={1200}
+                    height={675}
+                    sizes="(max-width: 800px) 100vw, 50vw"
                   />
                 ) : null}
                 <div className="blog-card-body">
