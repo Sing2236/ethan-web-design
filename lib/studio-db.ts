@@ -65,6 +65,27 @@ export type StudioPayment = {
   created_at: string;
 };
 
+export type StudioInvoiceItem = {
+  description: string;
+  cadence: string;
+  amount: number;
+};
+
+export type StudioInvoice = {
+  id: number;
+  number: string | null;
+  client_name: string;
+  client_email: string | null;
+  client_address: string | null;
+  issue_date: string;
+  due_date: string | null;
+  status: 'draft' | 'sent' | 'paid';
+  notes: string | null;
+  items: StudioInvoiceItem[];
+  total: string;
+  created_at: string;
+};
+
 export type StudioUser = {
   id: number;
   email: string;
@@ -293,6 +314,22 @@ async function createSchema() {
       status text not null default 'planned',
       due_date date,
       notes text,
+      created_at timestamptz not null default now()
+    )
+  `;
+  await sql`
+    create table if not exists studio_invoices (
+      id serial primary key,
+      number text unique,
+      client_name text not null,
+      client_email text,
+      client_address text,
+      issue_date date not null default current_date,
+      due_date date,
+      status text not null default 'draft',
+      notes text,
+      items jsonb not null default '[]'::jsonb,
+      total numeric(10, 2) not null default 0,
       created_at timestamptz not null default now()
     )
   `;
@@ -549,4 +586,96 @@ export async function toggleStudioPayment(id: number, status: string) {
 export async function deleteStudioPayment(id: number) {
   await ensureStudioSchema();
   await db()`delete from studio_payments where id = ${id}`;
+}
+
+function dateOnly(value: unknown): string | null {
+  if (!value) return null;
+  if (typeof value === 'string') return value.slice(0, 10);
+  if (value instanceof Date) {
+    const year = value.getFullYear();
+    const month = String(value.getMonth() + 1).padStart(2, '0');
+    const day = String(value.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+  return null;
+}
+
+function normalizeInvoice(row: StudioInvoice): StudioInvoice {
+  const items = row.items as unknown;
+  const issueDate = row.issue_date as unknown;
+  const dueDate = row.due_date as unknown;
+  return {
+    ...row,
+    issue_date: dateOnly(issueDate) ?? '',
+    due_date: dateOnly(dueDate),
+    items: Array.isArray(items)
+      ? (items as StudioInvoiceItem[])
+      : typeof items === 'string'
+        ? (JSON.parse(items) as StudioInvoiceItem[])
+        : [],
+  };
+}
+
+export async function listStudioInvoices() {
+  await ensureStudioSchema();
+  const rows = await db()`
+    select *
+    from studio_invoices
+    order by created_at desc, id desc
+  `;
+  return (rows as StudioInvoice[]).map(normalizeInvoice);
+}
+
+export async function getStudioInvoice(id: number) {
+  await ensureStudioSchema();
+  const rows = await db()`
+    select * from studio_invoices where id = ${id} limit 1
+  `;
+  const row = rows[0] as StudioInvoice | undefined;
+  return row ? normalizeInvoice(row) : null;
+}
+
+export async function createStudioInvoice(fields: {
+  client_name: string;
+  client_email: string;
+  client_address: string;
+  issue_date: string;
+  due_date: string;
+  notes: string;
+  items: StudioInvoiceItem[];
+  total: number;
+}) {
+  await ensureStudioSchema();
+  const issueDate = fields.issue_date || new Date().toISOString().slice(0, 10);
+  const rows = await db()`
+    insert into studio_invoices (
+      client_name, client_email, client_address, issue_date, due_date,
+      status, notes, items, total
+    ) values (
+      ${fields.client_name}, ${fields.client_email}, ${fields.client_address},
+      ${issueDate},
+      ${fields.due_date === '' ? null : fields.due_date},
+      'draft', ${fields.notes}, ${JSON.stringify(fields.items)}::jsonb,
+      ${fields.total}
+    )
+    returning id
+  `;
+  const id = Number(rows[0]?.id ?? 0);
+  if (!id) return;
+  const year = new Date().getFullYear();
+  const number = `HDD-${year}-${String(id).padStart(3, '0')}`;
+  await db()`update studio_invoices set number = ${number} where id = ${id}`;
+}
+
+export async function setStudioInvoiceStatus(
+  id: number,
+  status: StudioInvoice['status'],
+) {
+  await ensureStudioSchema();
+  await db()`update studio_invoices set status = ${status} where id = ${id}`;
+}
+
+export async function deleteStudioInvoice(id: number) {
+  await ensureStudioSchema();
+  await db()`delete from studio_invoices where id = ${id}`;
 }

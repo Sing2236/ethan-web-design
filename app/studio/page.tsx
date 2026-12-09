@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { HddMark } from '@/components/hdd-logo';
 import { StudioBusinessTabs } from '@/components/studio-business-tabs';
+import { StudioInvoices } from '@/components/studio-invoices';
 import { requireStudioUser } from '@/lib/studio-auth';
 import {
   getStudioApplication,
@@ -8,6 +9,7 @@ import {
   listStudioContracts,
   listStudioDocuments,
   listStudioEntries,
+  listStudioInvoices,
   listStudioPayments,
 } from '@/lib/studio-db';
 import {
@@ -63,7 +65,7 @@ const links = [
 
 export default async function StudioDashboardPage() {
   const user = await requireStudioUser();
-  const [entries, appRecord, contacts, contracts, documents, payments] =
+  const [entries, appRecord, contacts, contracts, documents, payments, invoices] =
     await Promise.all([
       listStudioEntries(),
       getStudioApplication(),
@@ -71,6 +73,7 @@ export default async function StudioDashboardPage() {
       listStudioContracts(),
       listStudioDocuments(),
       listStudioPayments(),
+      listStudioInvoices(),
     ]);
 
   const work = entries.filter((entry) => entry.kind === 'work');
@@ -98,6 +101,7 @@ export default async function StudioDashboardPage() {
         <nav className="studio-nav" aria-label="Studio sections">
           <a href="#overview">Overview</a>
           <a href="#business">Business journey</a>
+          <a href="#invoices">Invoices</a>
           <a href="#work">Work log</a>
           <a href="#tasks">Next actions</a>
           <a href="#add">Add entry</a>
@@ -307,6 +311,14 @@ export default async function StudioDashboardPage() {
             documents={documents}
             payments={payments}
           />
+        </section>
+
+        <section className="studio-section" id="invoices">
+          <div className="studio-section-head">
+            <h2>Invoices</h2>
+            <span>Create, print, and track</span>
+          </div>
+          <StudioInvoices invoices={invoices} />
         </section>
 
         <section className="studio-section" id="work">

@@ -789,7 +789,9 @@ html.nav-ready .nav {
 .service-card:nth-child(3) .icon-tile,
 .service-card:nth-child(4) .icon-tile,
 .service-card:nth-child(5) .icon-tile,
-.service-card:nth-child(6) .icon-tile {
+.service-card:nth-child(6) .icon-tile,
+.service-card:nth-child(7) .icon-tile,
+.service-card:nth-child(8) .icon-tile {
   color: #141b2e;
 }
 
@@ -803,6 +805,8 @@ html.nav-ready .nav {
 .service-card:nth-child(4) .icon-tile { background: var(--sun); }
 .service-card:nth-child(5) .icon-tile { background: var(--lilac); }
 .service-card:nth-child(6) .icon-tile { background: #ffe1d6; }
+.service-card:nth-child(7) .icon-tile { background: #a7e7ef; }
+.service-card:nth-child(8) .icon-tile { background: #ffd6b0; }
 
 .service-card h3 {
   margin: 0.3rem 0 0;
@@ -831,6 +835,257 @@ html.nav-ready .nav {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+/* add-ons */
+
+.addon-card {
+  position: relative;
+}
+
+.addon-hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.addon-hit:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+
+.addon-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.addon-price {
+  color: var(--sun);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.addon-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.addon-more svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  transition: transform 160ms ease;
+}
+
+.addon-card:hover .addon-more svg {
+  color: var(--sun);
+  transform: translate(2px, -2px);
+}
+
+.addon-note-line {
+  margin: 1.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.addon-note-line a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--sun);
+}
+
+.addon-note-line a:hover {
+  color: var(--sun);
+}
+
+/* add-on modal */
+
+.addon-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(4, 5, 9, 0.74);
+  backdrop-filter: blur(7px);
+  animation: addon-fade 160ms ease;
+}
+
+@keyframes addon-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.addon-modal {
+  position: relative;
+  width: min(34rem, 100%);
+  max-height: min(86vh, 44rem);
+  overflow: auto;
+  padding: 2.2rem 2rem 1.8rem;
+  border: 1.5px solid var(--line-ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  animation: addon-pop 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes addon-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.addon-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 2.3rem;
+  height: 2.3rem;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.addon-close:hover {
+  border-color: var(--line-ink);
+  background: var(--bg-soft);
+}
+
+.addon-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.addon-modal .icon-tile {
+  margin-bottom: 0.9rem;
+}
+
+.addon-modal h3 {
+  margin: 0.25rem 0 0.5rem;
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.addon-modal-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  color: var(--sun);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.addon-modal-price span {
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.addon-copy {
+  margin: 0 0 1.1rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.addon-points {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0 0 1.2rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.addon-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
+.addon-points svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.12rem;
+  flex: none;
+  color: #1fbf74;
+}
+
+.addon-note {
+  margin: 0 0 1.2rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sun);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.addon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.addon-actions .btn {
+  padding: 0.8rem 1.1rem;
+  font-size: 0.84rem;
+}
+
+.addon-base {
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 620px) {
+  .addon-backdrop {
+    align-items: end;
+    padding: 0.75rem;
+  }
+
+  .addon-modal {
+    width: 100%;
+    max-height: 88vh;
+    padding: 1.6rem 1.25rem 1.4rem;
+    border-radius: 20px;
+  }
 }
 
 /* work */
@@ -1279,6 +1534,17 @@ html.nav-ready .nav {
 
 .pricing-note strong {
   color: var(--ink);
+}
+
+.pricing-addons {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.pricing-addons .btn {
+  padding: 0.7rem 1.2rem;
+  font-size: 0.82rem;
 }
 
 /* scalable infrastructure package */

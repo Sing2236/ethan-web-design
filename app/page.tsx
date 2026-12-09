@@ -11,14 +11,10 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Palette,
-  PencilRuler,
-  PenLine,
-  Rocket,
   ShieldCheck,
-  Wrench,
 } from 'lucide-react';
 import Link from 'next/link';
+import { AddOns } from '@/components/add-ons';
 import { BookingForm } from '@/components/booking-form';
 import { HddMark } from '@/components/hdd-logo';
 import { NavReveal } from '@/components/nav-reveal';
@@ -61,45 +57,6 @@ const emailHref =
   'mailto:ethan@huynhdigitaldfw.com?subject=Free%2015-minute%20website%20call';
 
 const bookingHref = 'https://calendar.app.google/TNwu7TYF88mhythV8';
-
-const services = [
-  {
-    icon: Rocket,
-    title: 'New websites',
-    copy: 'A custom site built around what your customers need to see and do — not a recycled template.',
-    tag: 'Design + build',
-  },
-  {
-    icon: Palette,
-    title: 'Site redesigns',
-    copy: 'A sharper structure, a better first impression, and a clear next step for an older site.',
-    tag: 'Refresh',
-  },
-  {
-    icon: PencilRuler,
-    title: 'No-code editing',
-    copy: 'Change your own text, photos, and hours without touching code or calling a developer.',
-    tag: 'Handoff',
-  },
-  {
-    icon: Wrench,
-    title: 'Maintenance',
-    copy: 'Small updates, troubleshooting, speed fixes, and general upkeep so your site keeps working.',
-    tag: 'Support',
-  },
-  {
-    icon: MapPin,
-    title: 'Local essentials',
-    copy: 'Booking, contact forms, maps, reviews, social links, and the search setup customers expect.',
-    tag: 'Integrations',
-  },
-  {
-    icon: PenLine,
-    title: 'Content writing',
-    copy: 'Clear, human copy for your homepage and services — written so people know why they should call.',
-    tag: 'Words',
-  },
-];
 
 const work = [
   {
@@ -203,9 +160,9 @@ const pricing: PricingOption[] = [
     price: '$100+',
     cadence: 'ONE TIME',
     description:
-      'A focused, responsive website shaped around your business and the actions you want visitors to take.',
+      'A focused, responsive website of 1–7 pages, shaped around your business and the actions you want visitors to take.',
     features: [
-      'Custom page direction',
+      '1–7 custom pages',
       'Mobile + desktop build',
       'Domain connection',
       'Foundational SEO',
@@ -243,12 +200,12 @@ const pricing: PricingOption[] = [
     price: '$75',
     cadence: '/ MONTH',
     description:
-      'Ongoing management of your no-code cloud backend. Setup is quoted separately after a discovery call.',
+      'Everything in Hosting + Care, plus ongoing management of your no-code cloud backend. One plan, one monthly price — not an add-on. Setup is quoted separately.',
     features: [
+      'Includes Hosting + Care',
       'Database + auth upkeep',
       'Automation changes',
       'Monitoring + backups',
-      'Monthly support',
     ],
     learnMore: true,
   },
@@ -350,7 +307,7 @@ export default function Home() {
                 <House aria-hidden="true" />
                 Home
               </a>
-              <a href="#services">Services</a>
+              <a href="#services">Add-ons</a>
               <a href="#work">Work</a>
               <Link href="/blog">Blog</Link>
             </div>
@@ -488,10 +445,19 @@ export default function Home() {
             </div>
 
             <p className="pricing-note">
-              Final website quotes vary with scope, functionality, and
-              integrations. <strong>The first call is always free.</strong> Domains
-              are billed annually at $15–$25 depending on the domain.
+              The base website covers 1–7 pages. Add-ons like booking, payments,
+              and copywriting are quoted on top. Monthly plans are separate
+              tiers — pick one; Scale includes Hosting + Care.{' '}
+              <strong>The first call is always free.</strong> Domains are billed
+              annually at $15–$25 depending on the domain.
             </p>
+
+            <div className="pricing-addons">
+              <a className="btn btn-ghost" href="#services">
+                See add-ons and pricing
+                <ArrowDown aria-hidden="true" />
+              </a>
+            </div>
 
             <div className="infra" id="infrastructure">
               <div className="infra-intro">
@@ -529,11 +495,14 @@ export default function Home() {
                   <span>/ MONTH</span>
                 </div>
                 <p className="infra-desc">
-                  Ongoing management of a scalable, no-code cloud foundation.
-                  Setup is quoted separately, then the system is monitored and
-                  maintained month to month.
+                  Ongoing management of a scalable, no-code cloud foundation. It
+                  includes Hosting + Care — one monthly price covers hosting,
+                  maintenance, and the backend. Setup is quoted separately.
                 </p>
                 <ul>
+                  <li>
+                    <Check aria-hidden="true" /> Includes Hosting + Care
+                  </li>
                   <li>
                     <Check aria-hidden="true" /> Cloud database + secure sign-in
                   </li>
@@ -564,7 +533,8 @@ export default function Home() {
                   Scope my infrastructure
                 </a>
                 <p className="infra-note">
-                  Setup quoted separately · managed monthly · built to scale
+                  Includes Hosting + Care · setup quoted separately · built to
+                  scale
                 </p>
               </article>
             </div>
@@ -595,37 +565,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="services">
-          <div className="shell">
-            <div className="section-head">
-              <div>
-                <p className="eyebrow">What I do</p>
-                <h2 className="display">
-                  Everything you need online.
-                  <br />
-                  Nothing you don&rsquo;t.
-                </h2>
-              </div>
-              <p className="lede">
-                One person handles the design, build, and launch — so there is no
-                handoff between teams and nobody guessing what your business does.
-              </p>
-            </div>
-
-            <div className="service-grid">
-              {services.map((service) => (
-                <article className="service-card" key={service.title}>
-                  <span className="icon-tile">
-                    <service.icon aria-hidden="true" />
-                  </span>
-                  <h3>{service.title}</h3>
-                  <p>{service.copy}</p>
-                  <span className="tag">{service.tag}</span>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <AddOns />
 
         <section className="section work-section" id="work">
           <div className="shell">
@@ -858,7 +798,7 @@ export default function Home() {
               <div className="footer-col">
                 <span>Explore</span>
                 <a href="#work">Work</a>
-                <a href="#services">Services</a>
+                <a href="#services">Add-ons</a>
                 <a href="#pricing">Pricing</a>
                 <a href="#faq">FAQ</a>
               </div>

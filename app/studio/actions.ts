@@ -8,17 +8,22 @@ import {
   addStudioDocument,
   addStudioEntry,
   addStudioPayment,
+  createStudioInvoice,
   createStudioUser,
   deleteStudioContact,
   deleteStudioContract,
   deleteStudioDocument,
+  deleteStudioInvoice,
   deleteStudioPayment,
   getStudioUserByEmail,
   getStudioUserCount,
   saveStudioApplication,
   setStudioEntryStatus,
+  setStudioInvoiceStatus,
   toggleStudioPayment,
   type StudioEntry,
+  type StudioInvoice,
+  type StudioInvoiceItem,
 } from '@/lib/studio-db';
 import {
   OWNER_EMAIL,
@@ -209,4 +214,71 @@ export async function deleteStudioPaymentAction(formData: FormData) {
   const id = Number(text(formData, 'id'));
   if (Number.isFinite(id) && id > 0) await deleteStudioPayment(id);
   backToStudio('#business');
+}
+
+export async function createStudioInvoiceAction(formData: FormData) {
+  const client_name = text(formData, 'client_name').trim();
+  if (!client_name) fail('/studio', 'Add a client name before creating an invoice.');
+
+  const descriptions = formData
+    .getAll('item_description')
+    .map((value) => (typeof value === 'string' ? value.trim() : ''));
+  const cadences = formData
+    .getAll('item_cadence')
+    .map((value) => (typeof value === 'string' ? value : ''));
+  const amounts = formData.getAll('item_amount');
+
+  const items: StudioInvoiceItem[] = [];
+  for (let index = 0; index < descriptions.length; index += 1) {
+    const rawAmount = amounts[index];
+    const amount = Number(
+      (typeof rawAmount === 'string' ? rawAmount : '').replace(/[^0-9.-]/g, ''),
+    );
+    if (!descriptions[index] || !Number.isFinite(amount) || amount <= 0) continue;
+    items.push({
+      description: descriptions[index],
+      cadence: cadences[index] || 'one-time',
+      amount: Math.round(amount * 100) / 100,
+    });
+  }
+
+  if (items.length === 0) {
+    fail('/studio', 'Add at least one line item with an amount.');
+  }
+
+  const total = items.reduce((sum, item) => sum + item.amount, 0);
+  const today = new Date().toISOString().slice(0, 10);
+
+  await createStudioInvoice({
+    client_name,
+    client_email: text(formData, 'client_email').trim(),
+    client_address: text(formData, 'client_address').trim(),
+    issue_date: text(formData, 'issue_date') || today,
+    due_date: text(formData, 'due_date'),
+    notes: text(formData, 'notes').trim(),
+    items,
+    total: Math.round(total * 100) / 100,
+  });
+
+  backToStudio('#invoices');
+}
+
+export async function setStudioInvoiceStatusAction(formData: FormData) {
+  const id = Number(text(formData, 'id'));
+  const status = text(formData, 'status');
+  const allowed: StudioInvoice['status'][] = ['draft', 'sent', 'paid'];
+  if (
+    Number.isFinite(id) &&
+    id > 0 &&
+    (allowed as string[]).includes(status)
+  ) {
+    await setStudioInvoiceStatus(id, status as StudioInvoice['status']);
+  }
+  backToStudio('#invoices');
+}
+
+export async function deleteStudioInvoiceAction(formData: FormData) {
+  const id = Number(text(formData, 'id'));
+  if (Number.isFinite(id) && id > 0) await deleteStudioInvoice(id);
+  backToStudio('#invoices');
 }
