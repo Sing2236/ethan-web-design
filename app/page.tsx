@@ -210,59 +210,59 @@ const pricing: PricingOption[] = [
       'Domain connection',
       'Foundational SEO',
     ],
-    featured: true,
   },
   {
     eyebrow: 'SITE CARE',
-    price: '$25',
+    price: '$35',
     cadence: '/ MONTH',
     description:
-      'Ongoing help after your free first month, for businesses that want their site looked after.',
+      'Maintenance only: small edits, routine checks, and email support after your free first month.',
     features: [
-      'Small content changes',
+      'Up to 30 minutes of edits',
       'Routine site checks',
-      'Hosting + SSL oversight',
       'Email support',
+      'Hosting billed separately',
     ],
   },
   {
-    eyebrow: 'SEARCH GROWTH',
-    price: '$75+',
+    eyebrow: 'HOSTING + CARE',
+    price: '$50',
     cadence: '/ MONTH',
     description:
-      'A steady program for improving how your website is understood, discovered, and measured over time.',
+      'Managed hosting and maintenance in one plan — the default for most small businesses.',
     features: [
-      'On-page SEO improvements',
-      'Search opportunity review',
-      'Traffic check-in',
-      'Monthly priorities',
+      'Managed hosting + SSL',
+      'Backups + uptime checks',
+      'Standard domain renewal',
+      'Up to 30 minutes of edits',
     ],
+    featured: true,
   },
   {
     eyebrow: 'SCALE INFRASTRUCTURE',
-    price: 'Custom',
-    cadence: 'PROJECT-BASED',
+    price: '$75',
+    cadence: '/ MONTH',
     description:
-      'A scalable, no-code cloud backend for businesses that have outgrown spreadsheets, manual work, and disconnected tools.',
+      'Ongoing management of your no-code cloud backend. Setup is quoted separately after a discovery call.',
     features: [
-      'Cloud database + secure auth',
-      'Automations + integrations',
-      'Admin dashboards',
-      'Built to scale',
+      'Database + auth upkeep',
+      'Automation changes',
+      'Monitoring + backups',
+      'Monthly support',
     ],
     learnMore: true,
   },
   {
-    eyebrow: 'CONTENT STARTER PACK',
-    price: '$95',
-    cadence: 'ONE TIME',
+    eyebrow: 'DOMAIN MANAGEMENT',
+    price: '$25',
+    cadence: '/ YEAR',
     description:
-      'A concise writing pass that gives your most important page a clearer message and a stronger next step.',
+      'We register or renew your domain, manage DNS, and keep SSL working. Final cost depends on the domain.',
     features: [
-      'Homepage message review',
-      'Service copy polish',
-      'Call-to-action writing',
-      'One revision round',
+      'Standard domain registration',
+      'DNS management',
+      'Renewal reminders',
+      'SSL included',
     ],
   },
 ];
@@ -295,6 +295,10 @@ const faqs = [
   {
     q: 'Do you offer payment plans?',
     a: 'Yes. Website projects can be split into scheduled payments. We will set something comfortable up on the free call.',
+  },
+  {
+    q: 'What does the $50 hosting plan include?',
+    a: 'Managed hosting, SSL, backups, uptime checks, a standard domain renewal, and up to 30 minutes of small edits each month. It bundles Hosting with Site Care. Larger changes and new features are quoted separately.',
   },
   {
     q: 'Do you build backends, automations, or customer portals?',
@@ -485,7 +489,8 @@ export default function Home() {
 
             <p className="pricing-note">
               Final website quotes vary with scope, functionality, and
-              integrations. <strong>The first call is always free.</strong>
+              integrations. <strong>The first call is always free.</strong> Domains
+              are billed annually at $15–$25 depending on the domain.
             </p>
 
             <div className="infra" id="infrastructure">
@@ -518,14 +523,15 @@ export default function Home() {
 
               <article className="infra-card">
                 <span className="infra-badge">For businesses ready to scale</span>
-                <p className="price-eyebrow">CLOUD BACKEND SETUP</p>
+                <p className="price-eyebrow">SCALE INFRASTRUCTURE</p>
                 <div className="infra-amount">
-                  <strong>Custom</strong>
-                  <span>PROJECT-BASED</span>
+                  <strong>$75</strong>
+                  <span>/ MONTH</span>
                 </div>
                 <p className="infra-desc">
-                  A scalable, no-code cloud foundation built around your operations
-                  &mdash; then handed over documented and ready to grow with you.
+                  Ongoing management of a scalable, no-code cloud foundation.
+                  Setup is quoted separately, then the system is monitored and
+                  maintained month to month.
                 </p>
                 <ul>
                   <li>
@@ -542,10 +548,10 @@ export default function Home() {
                     <Check aria-hidden="true" /> Admin dashboards + reporting
                   </li>
                   <li>
-                    <Check aria-hidden="true" /> Spreadsheet and data migration
+                    <Check aria-hidden="true" /> Backups + monitoring
                   </li>
                   <li>
-                    <Check aria-hidden="true" /> Documentation and team handoff
+                    <Check aria-hidden="true" /> Changes and support each month
                   </li>
                 </ul>
                 <a
@@ -558,7 +564,7 @@ export default function Home() {
                   Scope my infrastructure
                 </a>
                 <p className="infra-note">
-                  Quoted after a free discovery call · built to scale from day one
+                  Setup quoted separately · managed monthly · built to scale
                 </p>
               </article>
             </div>
