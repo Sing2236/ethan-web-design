@@ -18,12 +18,12 @@ export default function BlogLayout({
     <div className="blog-shell">
       <header className="blog-header">
         <div className="blog-header-inner">
-          <Link href="/" aria-label="Huynh Digital DFW home">
+          <Link href="/#top" aria-label="Huynh Digital DFW home">
             <HddMark className="blog-logo" id="blog-header" />
           </Link>
 
           <nav className="blog-nav" aria-label="Blog navigation">
-            <Link href="/">Home</Link>
+            <Link href="/#top">Home</Link>
             <Link href="/#services">Services</Link>
             <Link href="/#work">Work</Link>
             <Link className="is-active" href="/blog">
@@ -47,7 +47,7 @@ export default function BlogLayout({
         <div className="blog-wrap blog-footer-inner">
           <span>© 2026 HDD / Huynh Digital DFW</span>
           <span>
-            <Link href="/">Back to huynhdigitaldfw.com</Link>
+            <Link href="/#top">Back to huynhdigitaldfw.com</Link>
           </span>
         </div>
       </footer>
