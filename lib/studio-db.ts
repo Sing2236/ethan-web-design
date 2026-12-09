@@ -9,6 +9,62 @@ export type StudioEntry = {
   created_at: string;
 };
 
+
+export type StudioApplication = {
+  id: number;
+  business_name: string | null;
+  entity_type: string | null;
+  address: string | null;
+  phone: string | null;
+  email: string | null;
+  website: string | null;
+  ein: string | null;
+  notes: string | null;
+  plan_name: string | null;
+  plan_price: string | null;
+  plan_cadence: string | null;
+  plan_status: string | null;
+};
+
+export type StudioContact = {
+  id: number;
+  name: string;
+  role: string | null;
+  email: string | null;
+  phone: string | null;
+  notes: string | null;
+  created_at: string;
+};
+
+export type StudioContract = {
+  id: number;
+  title: string;
+  counterparty: string | null;
+  status: string;
+  value: string | null;
+  notes: string | null;
+  created_at: string;
+};
+
+export type StudioDocument = {
+  id: number;
+  title: string;
+  category: string | null;
+  url: string | null;
+  notes: string | null;
+  created_at: string;
+};
+
+export type StudioPayment = {
+  id: number;
+  label: string;
+  amount: string | null;
+  status: string;
+  due_date: string | null;
+  notes: string | null;
+  created_at: string;
+};
+
 export type StudioUser = {
   id: number;
   email: string;
@@ -178,6 +234,73 @@ async function createSchema() {
     )
   `;
 
+
+  await sql`
+    create table if not exists studio_application (
+      id integer primary key default 1,
+      business_name text,
+      entity_type text,
+      address text,
+      phone text,
+      email text,
+      website text,
+      ein text,
+      notes text,
+      plan_name text,
+      plan_price numeric(10, 2),
+      plan_cadence text,
+      plan_status text,
+      updated_at timestamptz not null default now()
+    )
+  `;
+  await sql`
+    create table if not exists studio_contacts (
+      id serial primary key,
+      name text not null,
+      role text,
+      email text,
+      phone text,
+      notes text,
+      created_at timestamptz not null default now()
+    )
+  `;
+  await sql`
+    create table if not exists studio_contracts (
+      id serial primary key,
+      title text not null,
+      counterparty text,
+      status text not null default 'draft',
+      value numeric(10, 2),
+      notes text,
+      created_at timestamptz not null default now()
+    )
+  `;
+  await sql`
+    create table if not exists studio_documents (
+      id serial primary key,
+      title text not null,
+      category text,
+      url text,
+      notes text,
+      created_at timestamptz not null default now()
+    )
+  `;
+  await sql`
+    create table if not exists studio_payments (
+      id serial primary key,
+      label text not null,
+      amount numeric(10, 2),
+      status text not null default 'planned',
+      due_date date,
+      notes text,
+      created_at timestamptz not null default now()
+    )
+  `;
+  await sql`
+    insert into studio_application (id) values (1)
+    on conflict (id) do nothing
+  `;
+
   const rows = await sql`select count(*)::int as count from studio_entries`;
   if (Number(rows[0]?.count ?? 0) === 0) {
     for (const [kind, title, detail, status] of seedEntries) {
@@ -270,4 +393,160 @@ export async function setStudioEntryStatus(
 ) {
   await ensureStudioSchema();
   await db()`update studio_entries set status = ${status} where id = ${id}`;
+}
+
+export async function getStudioApplication() {
+  await ensureStudioSchema();
+  const rows = await db()`select * from studio_application where id = 1 limit 1`;
+  return (rows[0] as StudioApplication | undefined) ?? null;
+}
+
+export async function saveStudioApplication(fields: {
+  business_name: string;
+  entity_type: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
+  ein: string;
+  notes: string;
+  plan_name: string;
+  plan_price: string;
+  plan_cadence: string;
+  plan_status: string;
+}) {
+  await ensureStudioSchema();
+  await db()`
+    insert into studio_application (
+      id, business_name, entity_type, address, phone, email, website, ein, notes,
+      plan_name, plan_price, plan_cadence, plan_status, updated_at
+    ) values (
+      1, ${fields.business_name}, ${fields.entity_type}, ${fields.address},
+      ${fields.phone}, ${fields.email}, ${fields.website}, ${fields.ein},
+      ${fields.notes}, ${fields.plan_name},
+      ${fields.plan_price === '' ? null : fields.plan_price},
+      ${fields.plan_cadence}, ${fields.plan_status}, now()
+    )
+    on conflict (id) do update set
+      business_name = excluded.business_name,
+      entity_type = excluded.entity_type,
+      address = excluded.address,
+      phone = excluded.phone,
+      email = excluded.email,
+      website = excluded.website,
+      ein = excluded.ein,
+      notes = excluded.notes,
+      plan_name = excluded.plan_name,
+      plan_price = excluded.plan_price,
+      plan_cadence = excluded.plan_cadence,
+      plan_status = excluded.plan_status,
+      updated_at = now()
+  `;
+}
+
+export async function listStudioContacts() {
+  await ensureStudioSchema();
+  const rows = await db()`select * from studio_contacts order by created_at desc, id desc`;
+  return rows as StudioContact[];
+}
+
+export async function addStudioContact(fields: {
+  name: string;
+  role: string;
+  email: string;
+  phone: string;
+  notes: string;
+}) {
+  await ensureStudioSchema();
+  await db()`
+    insert into studio_contacts (name, role, email, phone, notes)
+    values (${fields.name}, ${fields.role}, ${fields.email}, ${fields.phone}, ${fields.notes})
+  `;
+}
+
+export async function deleteStudioContact(id: number) {
+  await ensureStudioSchema();
+  await db()`delete from studio_contacts where id = ${id}`;
+}
+
+export async function listStudioContracts() {
+  await ensureStudioSchema();
+  const rows = await db()`select * from studio_contracts order by created_at desc, id desc`;
+  return rows as StudioContract[];
+}
+
+export async function addStudioContract(fields: {
+  title: string;
+  counterparty: string;
+  status: string;
+  value: string;
+  notes: string;
+}) {
+  await ensureStudioSchema();
+  await db()`
+    insert into studio_contracts (title, counterparty, status, value, notes)
+    values (${fields.title}, ${fields.counterparty}, ${fields.status},
+      ${fields.value === '' ? null : fields.value}, ${fields.notes})
+  `;
+}
+
+export async function deleteStudioContract(id: number) {
+  await ensureStudioSchema();
+  await db()`delete from studio_contracts where id = ${id}`;
+}
+
+export async function listStudioDocuments() {
+  await ensureStudioSchema();
+  const rows = await db()`select * from studio_documents order by created_at desc, id desc`;
+  return rows as StudioDocument[];
+}
+
+export async function addStudioDocument(fields: {
+  title: string;
+  category: string;
+  url: string;
+  notes: string;
+}) {
+  await ensureStudioSchema();
+  await db()`
+    insert into studio_documents (title, category, url, notes)
+    values (${fields.title}, ${fields.category}, ${fields.url}, ${fields.notes})
+  `;
+}
+
+export async function deleteStudioDocument(id: number) {
+  await ensureStudioSchema();
+  await db()`delete from studio_documents where id = ${id}`;
+}
+
+export async function listStudioPayments() {
+  await ensureStudioSchema();
+  const rows = await db()`select * from studio_payments order by status, due_date nulls last, id desc`;
+  return rows as StudioPayment[];
+}
+
+export async function addStudioPayment(fields: {
+  label: string;
+  amount: string;
+  status: string;
+  due_date: string;
+  notes: string;
+}) {
+  await ensureStudioSchema();
+  await db()`
+    insert into studio_payments (label, amount, status, due_date, notes)
+    values (${fields.label}, ${fields.amount === '' ? null : fields.amount},
+      ${fields.status}, ${fields.due_date === '' ? null : fields.due_date}, ${fields.notes})
+  `;
+}
+
+export async function toggleStudioPayment(id: number, status: string) {
+  await ensureStudioSchema();
+  const next = status === 'paid' ? 'planned' : 'paid';
+  await db()`update studio_payments set status = ${next} where id = ${id}`;
+}
+
+export async function deleteStudioPayment(id: number) {
+  await ensureStudioSchema();
+  await db()`delete from studio_payments where id = ${id}`;
 }

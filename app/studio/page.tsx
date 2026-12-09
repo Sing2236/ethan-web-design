@@ -2,10 +2,18 @@ import { ArrowUpRight } from 'lucide-react';
 import { HddMark } from '@/components/hdd-logo';
 import { StudioBusinessTabs } from '@/components/studio-business-tabs';
 import { requireStudioUser } from '@/lib/studio-auth';
-import { listStudioEntries } from '@/lib/studio-db';
+import {
+  getStudioApplication,
+  listStudioContacts,
+  listStudioContracts,
+  listStudioDocuments,
+  listStudioEntries,
+  listStudioPayments,
+} from '@/lib/studio-db';
 import {
   addStudioEntryAction,
   logoutStudioAction,
+  saveStudioApplicationAction,
   toggleStudioEntryAction,
 } from './actions';
 
@@ -55,13 +63,21 @@ const links = [
 
 export default async function StudioDashboardPage() {
   const user = await requireStudioUser();
-  const entries = await listStudioEntries();
+  const [entries, appRecord, contacts, contracts, documents, payments] =
+    await Promise.all([
+      listStudioEntries(),
+      getStudioApplication(),
+      listStudioContacts(),
+      listStudioContracts(),
+      listStudioDocuments(),
+      listStudioPayments(),
+    ]);
 
   const work = entries.filter((entry) => entry.kind === 'work');
   const business = entries.filter(
     (entry) => entry.kind === 'business' && entry.title !== 'State filing',
   );
-  const application = business.find((entry) => entry.title === 'Application');
+  const currentStep = business.find((entry) => entry.title === 'Application');
   const tasks = entries.filter((entry) => entry.kind === 'task');
 
   const shipped = work.filter((entry) => entry.status === 'done').length;
@@ -138,20 +154,159 @@ export default async function StudioDashboardPage() {
             <span>Business setup</span>
           </div>
 
-          {application ? (
-            <div className="studio-current">
-              <span className="studio-current-label">Current step</span>
-              <div className="studio-tab-head">
-                <h3>{application.title}</h3>
-                <span className={`studio-pill ${application.status}`}>
-                  {statusLabel[application.status]}
-                </span>
-              </div>
-              {application.detail ? <p>{application.detail}</p> : null}
-            </div>
-          ) : null}
+          <details className="studio-application">
+            <summary>
+              <span>
+                <span className="studio-current-label">Current step</span>
+                <strong>Application &amp; plan</strong>
+                <small>Business details, entity, plan, and price</small>
+              </span>
+              <span className={`studio-pill ${currentStep?.status ?? 'active'}`}>
+                {statusLabel[currentStep?.status ?? 'active']}
+              </span>
+            </summary>
 
-          <StudioBusinessTabs entries={business} />
+            <form className="studio-module-form" action={saveStudioApplicationAction}>
+              <div className="studio-field">
+                <label htmlFor="business_name">Business name</label>
+                <input
+                  id="business_name"
+                  name="business_name"
+                  defaultValue={appRecord?.business_name ?? ''}
+                  placeholder="Huynh Digital DFW"
+                />
+              </div>
+              <div className="studio-field">
+                <label htmlFor="entity_type">Entity type</label>
+                <select
+                  id="entity_type"
+                  name="entity_type"
+                  defaultValue={appRecord?.entity_type ?? 'LLC'}
+                >
+                  <option value="LLC">LLC</option>
+                  <option value="Sole proprietorship">Sole proprietorship</option>
+                  <option value="Corporation">Corporation</option>
+                  <option value="Partnership">Partnership</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div className="studio-field wide">
+                <label htmlFor="address">Business address</label>
+                <input
+                  id="address"
+                  name="address"
+                  defaultValue={appRecord?.address ?? ''}
+                  placeholder="Street, city, state, ZIP"
+                />
+              </div>
+              <div className="studio-field">
+                <label htmlFor="phone">Phone</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  defaultValue={appRecord?.phone ?? ''}
+                  placeholder="(214) 555-0100"
+                />
+              </div>
+              <div className="studio-field">
+                <label htmlFor="email">Business email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  defaultValue={appRecord?.email ?? ''}
+                  placeholder="ethan@huynhdigitaldfw.com"
+                />
+              </div>
+              <div className="studio-field">
+                <label htmlFor="website">Website</label>
+                <input
+                  id="website"
+                  name="website"
+                  type="url"
+                  defaultValue={appRecord?.website ?? ''}
+                  placeholder="https://huynhdigitaldfw.com"
+                />
+              </div>
+              <div className="studio-field">
+                <label htmlFor="ein">EIN</label>
+                <input
+                  id="ein"
+                  name="ein"
+                  defaultValue={appRecord?.ein ?? ''}
+                  placeholder="XX-XXXXXXX"
+                />
+              </div>
+              <div className="studio-field">
+                <label htmlFor="notes">Notes</label>
+                <input
+                  id="notes"
+                  name="notes"
+                  defaultValue={appRecord?.notes ?? ''}
+                  placeholder="Anything to remember"
+                />
+              </div>
+              <div className="studio-field">
+                <label htmlFor="plan_name">Plan</label>
+                <input
+                  id="plan_name"
+                  name="plan_name"
+                  defaultValue={appRecord?.plan_name ?? ''}
+                  placeholder="Website launch, scale infrastructure…"
+                />
+              </div>
+              <div className="studio-field">
+                <label htmlFor="plan_price">Plan price</label>
+                <input
+                  id="plan_price"
+                  name="plan_price"
+                  inputMode="decimal"
+                  defaultValue={appRecord?.plan_price ?? ''}
+                  placeholder="100.00"
+                />
+              </div>
+              <div className="studio-field">
+                <label htmlFor="plan_cadence">Cadence</label>
+                <select
+                  id="plan_cadence"
+                  name="plan_cadence"
+                  defaultValue={appRecord?.plan_cadence ?? 'one-time'}
+                >
+                  <option value="one-time">One time</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="annual">Annual</option>
+                </select>
+              </div>
+              <div className="studio-field">
+                <label htmlFor="plan_status">Plan status</label>
+                <select
+                  id="plan_status"
+                  name="plan_status"
+                  defaultValue={appRecord?.plan_status ?? 'In progress'}
+                >
+                  <option value="Not started">Not started</option>
+                  <option value="In progress">In progress</option>
+                  <option value="Active">Active</option>
+                  <option value="Complete">Complete</option>
+                </select>
+              </div>
+              <div className="studio-form-actions">
+                <button className="studio-submit" type="submit">
+                  Save application
+                </button>
+              </div>
+            </form>
+          </details>
+
+          <StudioBusinessTabs
+            application={appRecord}
+            contacts={contacts}
+            contracts={contracts}
+            documents={documents}
+            payments={payments}
+          />
         </section>
 
         <section className="studio-section" id="work">

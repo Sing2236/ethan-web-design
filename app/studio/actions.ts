@@ -1,12 +1,23 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import {
+  addStudioContact,
+  addStudioContract,
+  addStudioDocument,
   addStudioEntry,
+  addStudioPayment,
   createStudioUser,
+  deleteStudioContact,
+  deleteStudioContract,
+  deleteStudioDocument,
+  deleteStudioPayment,
   getStudioUserByEmail,
   getStudioUserCount,
+  saveStudioApplication,
   setStudioEntryStatus,
+  toggleStudioPayment,
   type StudioEntry,
 } from '@/lib/studio-db';
 import {
@@ -24,6 +35,11 @@ function text(formData: FormData, key: string) {
 
 function fail(path: string, message: string): never {
   redirect(`${path}?error=${encodeURIComponent(message)}`);
+}
+
+function backToStudio(hash = ''): never {
+  revalidatePath('/studio');
+  redirect(`/studio${hash}`);
 }
 
 export async function registerStudioAction(formData: FormData) {
@@ -81,7 +97,7 @@ export async function addStudioEntryAction(formData: FormData) {
     status === 'active' || status === 'todo' ? status : 'done';
 
   await addStudioEntry(safeKind, title, detail, safeStatus);
-  redirect('/studio');
+  backToStudio();
 }
 
 export async function toggleStudioEntryAction(formData: FormData) {
@@ -91,5 +107,106 @@ export async function toggleStudioEntryAction(formData: FormData) {
 
   const next: StudioEntry['status'] = status === 'done' ? 'todo' : 'done';
   await setStudioEntryStatus(id, next);
-  redirect('/studio');
+  backToStudio();
+}
+
+export async function saveStudioApplicationAction(formData: FormData) {
+  await saveStudioApplication({
+    business_name: text(formData, 'business_name'),
+    entity_type: text(formData, 'entity_type'),
+    address: text(formData, 'address'),
+    phone: text(formData, 'phone'),
+    email: text(formData, 'email'),
+    website: text(formData, 'website'),
+    ein: text(formData, 'ein'),
+    notes: text(formData, 'notes'),
+    plan_name: text(formData, 'plan_name'),
+    plan_price: text(formData, 'plan_price'),
+    plan_cadence: text(formData, 'plan_cadence'),
+    plan_status: text(formData, 'plan_status'),
+  });
+  backToStudio('#business');
+}
+
+export async function addStudioContactAction(formData: FormData) {
+  const name = text(formData, 'name').trim();
+  if (!name) fail('/studio', 'Add a contact name.');
+  await addStudioContact({
+    name,
+    role: text(formData, 'role'),
+    email: text(formData, 'email'),
+    phone: text(formData, 'phone'),
+    notes: text(formData, 'notes'),
+  });
+  backToStudio('#business');
+}
+
+export async function deleteStudioContactAction(formData: FormData) {
+  const id = Number(text(formData, 'id'));
+  if (Number.isFinite(id) && id > 0) await deleteStudioContact(id);
+  backToStudio('#business');
+}
+
+export async function addStudioContractAction(formData: FormData) {
+  const title = text(formData, 'title').trim();
+  if (!title) fail('/studio', 'Add a contract title.');
+  await addStudioContract({
+    title,
+    counterparty: text(formData, 'counterparty'),
+    status: text(formData, 'status') || 'draft',
+    value: text(formData, 'value'),
+    notes: text(formData, 'notes'),
+  });
+  backToStudio('#business');
+}
+
+export async function deleteStudioContractAction(formData: FormData) {
+  const id = Number(text(formData, 'id'));
+  if (Number.isFinite(id) && id > 0) await deleteStudioContract(id);
+  backToStudio('#business');
+}
+
+export async function addStudioDocumentAction(formData: FormData) {
+  const title = text(formData, 'title').trim();
+  if (!title) fail('/studio', 'Add a document title.');
+  await addStudioDocument({
+    title,
+    category: text(formData, 'category'),
+    url: text(formData, 'url'),
+    notes: text(formData, 'notes'),
+  });
+  backToStudio('#business');
+}
+
+export async function deleteStudioDocumentAction(formData: FormData) {
+  const id = Number(text(formData, 'id'));
+  if (Number.isFinite(id) && id > 0) await deleteStudioDocument(id);
+  backToStudio('#business');
+}
+
+export async function addStudioPaymentAction(formData: FormData) {
+  const label = text(formData, 'label').trim();
+  if (!label) fail('/studio', 'Add a payment label.');
+  await addStudioPayment({
+    label,
+    amount: text(formData, 'amount'),
+    status: text(formData, 'status') || 'planned',
+    due_date: text(formData, 'due_date'),
+    notes: text(formData, 'notes'),
+  });
+  backToStudio('#business');
+}
+
+export async function toggleStudioPaymentAction(formData: FormData) {
+  const id = Number(text(formData, 'id'));
+  if (Number.isFinite(id) && id > 0) {
+    await toggleStudioPayment(id, text(formData, 'status'));
+  }
+  backToStudio('#business');
+}
+
+export async function deleteStudioPaymentAction(formData: FormData) {
+  const id = Number(text(formData, 'id'));
+  if (Number.isFinite(id) && id > 0) await deleteStudioPayment(id);
+  backToStudio('#business');
 }
