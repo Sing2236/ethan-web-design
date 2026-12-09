@@ -1,0 +1,62 @@
+{
+  "slug": "2026-12-09-outlook-2027-migration",
+  "date": "2026-12-09",
+  "status": "published",
+  "generated_by": "HDD Studio mockup for review",
+  "title": "The 2027 Outlook Deadline Moved. Don't Use That as an Excuse to Wait.",
+  "excerpt": "Microsoft is giving Outlook Classic users more room before a forced migration. For a small business, the useful lesson is not the extension. It is the plan you build while you still have time.",
+  "topic": "Email migration",
+  "tags": [
+    "email",
+    "small business",
+    "cloud"
+  ],
+  "news_headline": "Outlook classic users will dodge a 2027 forced migration bullet",
+  "images": [
+    {
+      "src": "/blog/2026-12-09-outlook-2027-migration/1.jpg",
+      "alt": "A person checking email on a laptop",
+      "credit": "Rawpixel Ltd · BY · Openverse"
+    },
+    {
+      "src": "/blog/2026-12-09-outlook-2027-migration/2.jpg",
+      "alt": "A home office desk setup",
+      "credit": "Dave Dugdale · BY-SA · Openverse"
+    },
+    {
+      "src": "/blog/2026-12-09-outlook-2027-migration/3.jpg",
+      "alt": "Servers inside a data center",
+      "credit": "Robert Scoble · BY · Openverse"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What actually changed",
+      "paragraphs": [
+        "Ars Technica reports that people still using Outlook Classic will avoid a forced migration in 2027. That is good news for anyone who has been dreading a sudden switch. It is not a reason to assume the migration is cancelled.",
+        "The direction of travel has not changed. Microsoft is still moving its software toward cloud-connected, browser-adjacent versions. What moved is the deadline. That turns a forced scramble into something rarer for a small business: time to prepare."
+      ]
+    },
+    {
+      "heading": "Why a deadline matters more than it sounds",
+      "paragraphs": [
+        "For a small business, email is not just a place to read messages. It is the record of quotes, invoices, booking confirmations, supplier threads, and the account logins tied to the address. A migration touches signatures, shared mailboxes, inbox rules, archives, phone apps, and whatever booking or CRM tool reads that inbox.",
+        "Most small teams do not have an IT department waiting for the switch. When a migration lands in a busy week, the cost is not the new interface. It is the lead that goes unanswered while everyone is locked out of a folder. The extension is useful because it lets you test on one account instead of gambling on all of them."
+      ]
+    },
+    {
+      "heading": "What we changed at HDD",
+      "paragraphs": [
+        "We moved our public contact address onto our own domain: ethan@huynhdigitaldfw.com. That meant setting up the domain's mail records properly, keeping the website and the inbox separate, and documenting where each piece lives. A hosting change no longer threatens the email address, and a mail change no longer threatens the website.",
+        "We also stopped routing every first conversation through a single inbox. The site now books calls directly through Google Calendar, and the email form is a fallback. The lesson is the same one we apply for clients: own the domain, separate the systems, and make the handoff visible. When a client needs more than a site, we set up the same kind of no-code cloud foundation for their data, logins, and automations."
+      ]
+    },
+    {
+      "heading": "Do this before the next deadline",
+      "paragraphs": [
+        "This week, make a one-page list: which email accounts the business depends on, who owns the domain, where the DNS is managed, which logins use those addresses, and what is shared. Check that your MX, SPF, and DKIM records are present. Export the archives you cannot afford to lose. Then test the new client on one account before you move the whole team.",
+        "If you cannot answer where the domain is managed or who controls the mail records, that is the first problem to solve. A 15-minute call is usually enough to map it, and it is easier now than in the week before a forced cutover."
+      ]
+    }
+  ]
+}

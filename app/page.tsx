@@ -348,6 +348,7 @@ export default function Home() {
               </a>
               <a href="#services">Services</a>
               <a href="#work">Work</a>
+              <a href="/blog">Blog</a>
             </div>
 
             <div className="nav-actions">

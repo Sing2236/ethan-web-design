@@ -12,6 +12,8 @@
     "sites:dev": "vinext dev",
     "sites:build": "vinext build",
     "sites:start": "wrangler dev --config dist/server/wrangler.json",
+    "blog:generate": "node scripts/blog-generate.mjs",
+    "blog:publish": "node scripts/blog-generate.mjs --publish",
     "lint": "oxlint app",
     "format": "oxfmt"
   },
