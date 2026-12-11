@@ -110,7 +110,7 @@ const addOns: AddOn[] = [
   },
   {
     title: 'QuickBooks setup & automation',
-    price: '+$150–250',
+    price: '+$350',
     copy: 'Chart of accounts, bank feeds, invoices, and the automations that remove double entry.',
     detail:
       'I set up QuickBooks Online around how your business actually runs — chart of accounts, bank and card feeds, invoice templates, sales tax if needed, and the reports you will use. Then I connect it to your other tools with automations, so invoices, payments, and expenses stop being entered twice.',
@@ -119,7 +119,7 @@ const addOns: AddOn[] = [
       'Invoice + payment sync',
       'Automation with your tools',
     ],
-    note: 'Setup is quoted from $150 after a short discovery call. Ongoing automation management is covered by the Scale plan ($75/mo).',
+    note: 'Flat $350 for setup after a short discovery call. Ongoing automation management is covered by the Scale plan ($75/mo).',
     icon: Calculator,
   },
   {
