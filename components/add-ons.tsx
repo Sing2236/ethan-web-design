@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   CalendarCheck,
   Calculator,
+  ChartColumn,
   Check,
   Cloud,
   CreditCard,
@@ -14,6 +15,7 @@ import {
   Image,
   PenLine,
   Sparkles,
+  Workflow,
   X,
   Zap,
 } from 'lucide-react';
@@ -36,7 +38,7 @@ type AddOn = {
 const addOns: AddOn[] = [
   {
     title: 'Online booking',
-    price: '+$50–100',
+    price: '+$100–150',
     copy: 'Appointments, tables, or service calls booked straight from your site.',
     detail:
       'Customers pick a time that works and it lands on your calendar — no phone tag. I connect the booking tool, style it to match your site, and test the whole flow on mobile.',
@@ -45,7 +47,7 @@ const addOns: AddOn[] = [
   },
   {
     title: 'Payments / shop',
-    price: '+$100–150',
+    price: '+$150–250',
     copy: 'Sell products, take deposits, or accept payment online.',
     detail:
       'A simple checkout tied to your site. The payment processor stays in your name, so money goes straight to your account — not through me.',
@@ -54,7 +56,7 @@ const addOns: AddOn[] = [
   },
   {
     title: 'Blog / content',
-    price: '+$50–100',
+    price: '+$75–125',
     copy: 'A news, guide, or menu section you can update yourself.',
     detail:
       'Add a section for posts, specials, or seasonal updates without rebuilding anything. Writing a post feels like filling out a short form.',
@@ -63,7 +65,7 @@ const addOns: AddOn[] = [
   },
   {
     title: 'Database / accounts',
-    price: '+$100–200',
+    price: '+$250–400',
     copy: 'Logins, saved customer data, and a small admin area.',
     detail:
       'When the site needs to remember customers, bookings, orders, or inventory, it needs a database and secure accounts. This is the foundation the $75/mo Scale plan maintains.',
@@ -73,7 +75,7 @@ const addOns: AddOn[] = [
   },
   {
     title: 'Premium design',
-    price: '+$50–100',
+    price: '+$75–125',
     copy: 'Custom motion, art direction, and a one-of-a-kind look.',
     detail:
       'For businesses where the site is the first impression. Custom animation, a bespoke layout, and art direction beyond the standard build.',
@@ -100,12 +102,12 @@ const addOns: AddOn[] = [
   },
   {
     title: 'Cloud & domain setup',
-    price: '+$125',
+    price: '+$150',
     copy: 'Domain, Microsoft 365 email, DNS, and mailboxes — set up and tested.',
     detail:
       'I connect your domain to Microsoft 365, configure MX, SPF, DKIM, and DMARC, create your mailboxes, and test sending and receiving on desktop and mobile. Microsoft 365 licenses are billed separately by Microsoft.',
     points: ['Domain + DNS configuration', 'Microsoft 365 mailboxes', 'Send/receive testing'],
-    note: 'Flat $125 for up to 3 mailboxes. Migration from an old provider is quoted separately.',
+    note: 'Flat $150 for up to 3 mailboxes. Migration from an old provider is quoted separately.',
     icon: Cloud,
   },
   {
@@ -123,8 +125,28 @@ const addOns: AddOn[] = [
     icon: Calculator,
   },
   {
+    title: 'Data analytics & reporting',
+    price: '+$300–500',
+    copy: 'Dashboards and reports that pull from your site, QuickBooks, and ads.',
+    detail:
+      'I connect your data sources — website analytics, QuickBooks, ads, and spreadsheets — into one dashboard that answers the questions you actually ask: where leads come from, what they cost, and what closes. Reports can be scheduled and delivered automatically.',
+    points: ['KPI dashboard', 'Automated scheduled reports', 'Source connections'],
+    note: 'Setup from $300 after a discovery call. Ongoing data upkeep is covered by the Scale plan ($75/mo).',
+    icon: ChartColumn,
+  },
+  {
+    title: 'Automation & integrations',
+    price: '+$250–400',
+    copy: 'Connect your site, CRM, email, and accounting so leads and invoices flow without copy-paste.',
+    detail:
+      'I build the plumbing between your tools — forms to CRM, invoices to QuickBooks, payments to bookkeeping — using APIs, webhooks, and automation platforms. Includes error alerts so a failed sync does not silently lose a lead.',
+    points: ['API / CRM sync', 'Zapier or Make workflows', 'Error monitoring'],
+    note: 'Setup from $250. Ongoing automation management is covered by the Scale plan ($75/mo).',
+    icon: Workflow,
+  },
+  {
     title: 'Rush delivery',
-    price: '+$50–100',
+    price: '+$75–150',
     copy: 'Need it live for an opening or event? Jump the queue.',
     detail:
       'Most sites take a few weeks. If you have an opening, event, or hard date, I reorder the schedule and prioritize your build.',
