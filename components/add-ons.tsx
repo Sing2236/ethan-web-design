@@ -5,6 +5,7 @@ import type { ComponentType, SVGProps } from 'react';
 import {
   ArrowUpRight,
   CalendarCheck,
+  Calculator,
   Check,
   Cloud,
   CreditCard,
@@ -106,6 +107,20 @@ const addOns: AddOn[] = [
     points: ['Domain + DNS configuration', 'Microsoft 365 mailboxes', 'Send/receive testing'],
     note: 'Flat $125 for up to 3 mailboxes. Migration from an old provider is quoted separately.',
     icon: Cloud,
+  },
+  {
+    title: 'QuickBooks setup & automation',
+    price: '+$150–250',
+    copy: 'Chart of accounts, bank feeds, invoices, and the automations that remove double entry.',
+    detail:
+      'I set up QuickBooks Online around how your business actually runs — chart of accounts, bank and card feeds, invoice templates, sales tax if needed, and the reports you will use. Then I connect it to your other tools with automations, so invoices, payments, and expenses stop being entered twice.',
+    points: [
+      'Chart of accounts + bank feeds',
+      'Invoice + payment sync',
+      'Automation with your tools',
+    ],
+    note: 'Setup is quoted from $150 after a short discovery call. Ongoing automation management is covered by the Scale plan ($75/mo).',
+    icon: Calculator,
   },
   {
     title: 'Rush delivery',
