@@ -1,5 +1,66 @@
 [
   {
+    "slug": "2026-12-15-wikipedia-ai-costs-spike-and-what-it-means",
+    "date": "2026-12-15",
+    "status": "published",
+    "generated_by": "Ollama · gpt-oss:120b-cloud",
+    "title": "Wikipedia AI Costs Spike and What It Means",
+    "excerpt": "Wikipedia’s AI workload is driving hardware demand up three‑fold, raising server costs and straining scraping tools. Here’s what that means for small businesses and a simple step you can take this week.",
+    "topic": "AI cost impact",
+    "tags": [
+      "wiki",
+      "ai",
+      "costs"
+    ],
+    "news_headline": "Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers",
+    "images": [
+      {
+        "src": "/blog/2026-12-15-wikipedia-ai-costs-spike-and-what-it-means/1.jpg",
+        "alt": "Server rack",
+        "credit": "towo™ · BY-SA · Openverse"
+      },
+      {
+        "src": "/blog/2026-12-15-wikipedia-ai-costs-spike-and-what-it-means/2.jpg",
+        "alt": "Server Rack in the Laundry Room",
+        "credit": "zdw · BY-SA · Openverse"
+      },
+      {
+        "src": "/blog/2026-12-15-wikipedia-ai-costs-spike-and-what-it-means/3.jpg",
+        "alt": "Google early server rack",
+        "credit": "leokoivulehto · BY · Openverse"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The news in plain language",
+        "paragraphs": [
+          "Wikipedia has started using artificial‑intelligence tools to help edit and organize its massive collection of articles. Those tools need a lot of computer power – the kind of processors and graphics chips that run in large data centers. Because the AI workload has grown quickly, the demand for that hardware has tripled, which pushes up the cost of the machines and the electricity they use. At the same time, external services that pull (or \"scrape\") Wikipedia’s content are feeling the strain as the servers work harder to keep up.",
+          "The article does not give exact numbers for the price increase or how long the hardware shortage will last. What we do know is that the combination of higher hardware prices and more intensive scraping activity is creating a cost pressure that could ripple through any business that relies on similar AI or data‑gathering services."
+        ]
+      },
+      {
+        "heading": "Why the cost surge matters to you",
+        "paragraphs": [
+          "If your business uses cloud‑based AI, automated data collection, or any third‑party service that depends on large‑scale computing, you may see higher monthly bills. Providers often pass on hardware expenses to customers, especially when demand outpaces supply. That means a website that uses AI‑generated content, a marketing platform that analyses trends, or a scheduling tool that pulls public data could become more expensive to run.",
+          "Even if you don’t use AI directly, the broader market effect can show up in basic hosting fees, CDN (content‑delivery network) rates, or the price of API calls. Small businesses that operate on tight margins need to keep an eye on these shifts, because an unexpected cost increase can eat into cash flow and limit the ability to invest in growth."
+        ]
+      },
+      {
+        "heading": "A HDD adaptation that helps",
+        "paragraphs": [
+          "One concrete step HDD has taken is offering transparent flat‑rate pricing for website builds and ongoing maintenance. Instead of a variable quote that can change with fluctuating cloud costs, we provide a single, upfront number that covers the entire project and the first month of post‑launch support. This removes the surprise element that can come from sudden infrastructure price hikes.",
+          "Because the price is fixed, you can budget confidently even if the broader market sees hardware costs rise. The flat‑rate model also includes a no‑code editing layer, so you can make small updates yourself without needing extra paid developer time, further insulating you from hidden expenses."
+        ]
+      },
+      {
+        "heading": "One practical step for this week",
+        "paragraphs": [
+          "Take 15 minutes today to review any recurring tech expenses – hosting, AI APIs, data‑scraping tools, or third‑party integrations. Note the current cost, the billing cycle, and whether the provider offers a fixed‑price or usage‑based plan. If you see a variable or usage‑based charge, reach out to ask if a flat‑rate option exists or if you can set a usage cap. Knowing where you stand now will give you a clearer picture of potential impact from the Wikipedia AI cost surge and let you act before a bill arrives."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "2026-12-09-outlook-2027-migration",
     "date": "2026-12-09",
     "status": "published",
